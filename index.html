@@ -343,6 +343,39 @@ button.pj { cursor: pointer; transition: translate .25s var(--ease); } button.pj
 @media (max-width: 640px) { .co-stats, .co-mx { grid-template-columns: minmax(0, 1fr); } .co-stats { grid-template-columns: 1fr 1fr; } .co-chat { grid-template-rows: 280px auto auto; } .co-form textarea { font-size: 16px; } .co-t { width: 64px; font-size: 13px; } .co-i { gap: 7px; } .co-b { max-width: 94%; } }
 </style>
 <style>
+/* Vision board. Prefix vb-. Positions inside the board use cqw: 1cqw is 1% of its width. */
+.vb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 12px; } .btn:disabled { opacity: .45; pointer-events: none; }
+.vb-bar { position: sticky; top: 8px; z-index: 6; display: flex; align-items: center; gap: 3px; min-height: 50px; margin-bottom: 12px; padding: 6px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--solid); overflow-x: auto; scrollbar-width: none; } .vb-bar.has { box-shadow: var(--shadow); }
+.vb-s { width: 1px; height: 22px; background: var(--line); margin: 0 6px; flex: none; }
+.vb-dots { display: flex; gap: 6px; padding: 0 6px; flex: none; } .vb-dots button { width: 24px; height: 24px; border-radius: 50%; background: var(--k); border: 2px solid var(--line); flex: none; } .vb-dots [aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.k-light { --k: #fffaf6; } .k-dark { --k: #2b1420; } .k-rose { --k: #e8799f; } .k-sky { --k: #4fb4d0; } .k-lilac { --k: #a97fdc; } .k-amber { --k: #e2b53a; } .k-mint { --k: #5dba8a; } .k-coral { --k: #ee7f5c; }
+
+.vb-board { position: relative; container-type: inline-size; direction: ltr; overflow: hidden; border-radius: 22px; margin: 0 auto; width: 100%; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.vb-board.s-wide { aspect-ratio: 100 / 64; } .vb-board.s-tall { aspect-ratio: 100 / 135; max-width: 860px; } .vb-board.s-long { aspect-ratio: 100 / 220; max-width: 860px; }
+.vb-board.none, .vb-board:not(.none) + .vb-empty { display: none; } .vb-empty { border: 1.5px dashed var(--line); border-radius: 22px; padding: 46px 18px; background: var(--soft); } .vb-empty .stack { justify-content: center; }
+.b-cork { background: radial-gradient(rgba(94, 52, 20, .34) 1px, transparent 1.6px) 0 0/11px 13px, radial-gradient(rgba(255, 233, 196, .35) 1px, transparent 1.7px) 5px 7px/17px 15px, radial-gradient(rgba(70, 36, 12, .25) 1.2px, transparent 2px) 3px 2px/23px 19px, #c8975f; }
+.b-paper { background: linear-gradient(rgba(120, 90, 80, .1) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(120, 90, 80, .1) 1px, transparent 1px) 0 0/24px 24px, #fbf6ef; }
+.b-blush { background: radial-gradient(60% 50% at 20% 10%, #fff3f1, transparent), radial-gradient(70% 60% at 90% 90%, #f6cbd6, transparent), #fae0e3; }
+.b-night { background: radial-gradient(70% 60% at 80% 0, #44224f, transparent), radial-gradient(60% 60% at 0 100%, #1f3357, transparent), #171021; }
+.b-theme { background: var(--card), var(--solid); }
+
+.vb-i { position: absolute; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: 0; touch-action: pan-y; } .vb-i.on { touch-action: none; } .vb-i.dragging { cursor: grabbing; }
+.vb-i.on::after { content: ''; position: absolute; inset: -5px; border: 2px dashed var(--accent); border-radius: 10px; pointer-events: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.vb-h { display: none; } .on > .vb-h { display: block; position: absolute; right: -17px; bottom: -17px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); cursor: nwse-resize; touch-action: none; z-index: 2; } .on > .vb-h::before { content: ''; position: absolute; inset: -11px; }
+.vb-p { overflow: hidden; border-radius: .9cqw; background: rgba(0, 0, 0, .12); display: grid; place-items: center; text-align: center; } .vb-p img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.vb-photo { filter: drop-shadow(0 .5cqw .8cqw rgba(0, 0, 0, .38)); } .vb-p:has(img) { background: none; }
+.f-polaroid { background: #fffdf9; padding: calc(var(--w) * .06cqw) calc(var(--w) * .06cqw) 0; } .f-polaroid .vb-p { border-radius: 0; } .f-polaroid .vb-w { font: 700 calc(var(--w) * .1cqw)/1.25 'Caveat', 'Aref Ruqaa', cursive; color: #2b1420; min-height: calc(var(--w) * .2cqw); padding: calc(var(--w) * .035cqw) 0; text-align: center; overflow-wrap: anywhere; }
+.f-tape::before { content: ''; position: absolute; z-index: 1; left: 50%; top: calc(var(--w) * -.05cqw); width: calc(var(--w) * .36cqw); height: calc(var(--w) * .11cqw); translate: -50%; rotate: -3deg; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .3) 0 .5cqw, transparent .5cqw 1cqw), rgba(246, 166, 192, .82); } .f-tape .vb-p { border-radius: 0; }
+.f-circle .vb-p { border-radius: 50%; }
+.vb-text { width: max-content; } .vb-text .vb-w { color: var(--k); line-height: 1.2; text-align: center; padding: .15em .3em; overflow-wrap: anywhere; } .vb-w { white-space: pre-wrap; outline: 0; } .ed .vb-w { cursor: text; user-select: text; -webkit-user-select: text; } .vb-w:empty::before { content: attr(data-ph); opacity: .55; } .vb-photo:not(.ed) .vb-w:empty::before { content: ''; }
+.t-serif { font-family: var(--serif); } .t-hand { font-family: 'Caveat', 'Aref Ruqaa', cursive; font-weight: 700; } .t-bold { font-family: var(--sans); font-weight: 800; letter-spacing: -.01em; } [lang="ar"] .t-bold { letter-spacing: 0; }
+.p-none .vb-w { text-shadow: 0 .05em .25em rgba(0, 0, 0, .35); } .p-none.k-dark .vb-w { text-shadow: none; }
+.p-note { background: #fff3b8; box-shadow: 0 .6cqw 1.2cqw -.3cqw rgba(0, 0, 0, .5); } .p-note .vb-w { padding: .7em .8em; } .p-strip { background: #fffdf9; box-shadow: 0 .3cqw .7cqw rgba(0, 0, 0, .3); clip-path: none; } .p-strip .vb-w { padding: .2em .6em; }
+.vb-foot { margin-top: 12px; text-align: center; }
+@media (max-width: 767px) { .vb-top .grow { display: none; } .vb-top .seg { flex: none; } .vb-bar .ib { width: 40px; height: 40px; } .vb-bar { top: 6px; margin-inline: -4px; } }
+@media print { .vb-top, .vb-bar, .vb-foot, .vb-h { display: none !important; } }
+</style>
+<style>
 /* Right-to-left languages. Only what differs from the left-to-right layout lives here. */
 [lang="ar"] { --serif: 'Instrument Serif', 'Amiri', 'Traditional Arabic', serif; --sans: 'Figtree', 'Tajawal', 'Segoe UI', Tahoma, sans-serif; }
 [lang="ar"] :is(h1, h2, h3, h4, .big, .eyebrow, .nav-t, .tag, .mh span) { letter-spacing: 0; }
@@ -611,6 +644,48 @@ Projects = المشاريع
 Vision = الرؤية
 Your year = سنتي
 Goals & vision = الأهداف والرؤية
+Vision board = لوحة الرؤية
+Open the big board = فتح اللوحة الكبيرة
+Add pictures = إضافة صور
+Add pictures to the board = إضافة صور إلى اللوحة
+Arrange = ترتيب
+Pictures arranged = رُتّبت الصور
+Removed from the board = حُذف من اللوحة
+Wide = عريضة
+Tall = طويلة
+Long = طويلة جدًا
+Board shape = شكل اللوحة
+Background = الخلفية
+Cork = فلّين
+Paper = ورق
+Blush = وردي فاتح
+Night = ليلي
+Tap a picture or words, then drag to move. The dot in the corner sizes and turns. = الضغط على صورة أو كلمات، ثم السحب للتحريك. النقطة في الزاوية للتكبير والتدوير.
+Pictures you saved from Pinterest or anywhere else can go here. = هنا مكان الصور المحفوظة من Pinterest أو من أي مكان آخر.
+Picture your year = صور لسنة الأحلام
+Save the pictures you love from Pinterest to your device, then add them here and move them as you like. = الصور المفضلة من Pinterest تُحفظ على الجهاز أولًا، ثم تُضاف هنا وتُحرّك بحرية.
+Bring my pictures from Goals = جلب صوري من الأهداف
+Pictures stay in this browser and in the backups you save. = الصور تبقى في هذا المتصفح وفي النسخ الاحتياطية المحفوظة.
+This picture is not on this device. = هذه الصورة غير موجودة على هذا الجهاز.
+This picture could not be saved: the browser has no room for it or does not allow it. = تعذّر حفظ هذه الصورة: لا توجد مساحة في المتصفح أو أنه لا يسمح بذلك.
+Some vision board pictures could not be stored on this device. = تعذّر حفظ بعض صور لوحة الرؤية على هذا الجهاز.
+Save the picture to your device first, then add it here. = يجب حفظ الصورة على الجهاز أولًا، ثم إضافتها هنا.
+Change the selected item = تعديل العنصر المحدّد
+Change the frame = تغيير الإطار
+Write under the picture = الكتابة تحت الصورة
+Write here… = الكتابة هنا…
+Edit the words = تعديل الكلمات
+Your words… = كلماتي…
+Change the lettering = تغيير الخط
+Paper behind the words = ورقة خلف الكلمات
+Smaller = أصغر
+Bigger = أكبر
+Turn left = تدوير لليسار
+Turn right = تدوير لليمين
+Bring to front = إلى الأمام
+Send to back = إلى الخلف
+Make a copy = نسخة أخرى
+Remove from the board = حذف من اللوحة
 Bucket list = قائمة الأمنيات
 Self care = العناية بالذات
 Challenge = التحدّي
@@ -2192,6 +2267,7 @@ item|عنصر واحد|عنصران|عناصر|عنصرًا
 meal|وجبة واحدة|وجبتان|وجبات|وجبة
 reminder|تذكير واحد|تذكيران|تذكيرات|تذكيرًا
 step|خطوة واحدة|خطوتان|خطوات|خطوة
+picture|صورة واحدة|صورتان|صور|صورة
 point|نقطة واحدة|نقطتان|نقاط|نقطة
 answer|إجابة واحدة|إجابتين|إجابات|إجابة
 more answer|إجابة أخرى|إجابتين أخريين|إجابات أخرى|إجابة أخرى
@@ -2263,6 +2339,10 @@ P.icon = (() => {
     learning: '<path d="m3 9.500 9-4.500 9 4.500-9 4.500ZM7 11.500V16c3 2.500 7 2.500 10 0v-4.500M21 9.500V15"/>',
     more: '<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    board: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M7.5 8h4v5h-4ZM14.500 7.500h2.500M14.500 10.500h2.500M12.500 16.500l2-2.500 2.500 3h-9"/>',
+    minus: '<path d="M5 12h14"/>', font: '<path d="m5 19 6-14h2l6 14M7.500 14h9"/>', frame: '<path d="M5 4h14v16H5ZM8 7h8v8H8Z"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    turnl: '<path d="M5 5v5h5M5.500 10A7.500 7.500 0 1 1 4.700 14"/>', turnr: '<path d="M19 5v5h-5M18.500 10A7.500 7.500 0 1 0 19.300 14"/>',
+    front: '<path d="M4 9V4h10v10H9"/><rect x="10" y="10" width="10" height="10" fill="currentColor"/>', back: '<rect x="4" y="4" width="10" height="10" fill="currentColor"/><path d="M14 10h6v10H10v-6"/>',
     left: '<path d="m14.5 6-6 6 6 6"/>', right: '<path d="m9.5 6 6 6-6 6"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
     clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/>',
@@ -2343,6 +2423,10 @@ P.schemaLife = (s, { obj, arr, str, num, one, date, time, flags, byDay, item, CO
     budgets: Object.fromEntries(Object.entries(obj(s.budgets)).filter(([, v]) => Number.isFinite(v) && v > 0)),
     media: list('media', x => ({ title: str(x.title, 'Untitled'), by: str(x.by), kind: one(x.kind, P.MEDIA.map(b => b[0])), status: one(x.status, ['want', 'now', 'done']), rating: num(x.rating, 0, 0, 5) | 0, at: num(x.at, 0, 0), total: num(x.total, 0, 0), color: color(x), note: str(x.note), doneOn: date(x.doneOn) })),
     courses: list('courses', x => ({ name: str(x.name, 'Subject'), color: color(x), goal: num(x.goal, 60, 1, 6000), link: str(x.link), topics: ticks(x.topics), log: Object.fromEntries(Object.entries(obj(x.log)).filter(([k, v]) => P.d.valid(k) && Number.isFinite(v) && v > 0)) })),
+    vboard: (() => {   // the vision board; the pictures themselves are in photos.js
+      const b = obj(s.vboard);
+      return { ...b, bg: one(b.bg, ['cork', 'paper', 'blush', 'night', 'theme']), shape: one(b.shape, ['', 'wide', 'tall', 'long']), items: arr(b.items).map(item).map(i => ({ ...i, kind: one(i.kind, ['photo', 'text']), pic: str(i.pic), text: str(i.text), x: num(i.x, 5, -100, 100), y: num(i.y, 5, -200, 220), w: num(i.w, 28, 2, 130), r: num(i.r, 0, -180, 180), ar: num(i.ar, 1, .1, 10), size: num(i.size, 5, 1, 30), frame: one(i.frame, ['plain', 'polaroid', 'tape', 'circle']), font: one(i.font, ['serif', 'hand', 'bold']), paper: one(i.paper, ['none', 'note', 'strip']), color: one(i.color, ['light', 'dark', ...COLORS]) })) };
+    })(),
     coach: (() => {   // the day helper on Home
       const h = obj(s.coach), g = obj(h.log), wake = time(h.wake, '07:00'), sleep = time(h.sleep, '23:00'), ok = sleep > wake;
       return {
@@ -3679,6 +3763,68 @@ P.phonecal = (() => {
 })();
 </script>
 <script>
+/* Pictures of the vision board. They live in IndexedDB, which has far more room than LocalStorage.
+   P.s.vboard holds only their ids, positions and texts. Backups contain the pictures too (see keep.js). */
+P.photos = (() => {
+  const DB = 'planner2027-photos', STORE = 'pics', KEEP = 7 * 864e5;   // a removed picture is kept this long, so Undo works
+  const GOOD = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const cache = new Map();   // id -> picture, or null when there is none
+  let open;
+  const db = () => open = open || new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: 'id' });
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); open = null; }; res(r.result); };
+    r.onerror = () => { open = null; rej(r.error); };
+  });
+  const run = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction(STORE, mode), q = fn(t.objectStore(STORE)); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); };
+  const used = () => new Set(P.s.vboard.items.map(i => i.pic).filter(Boolean));
+
+  async function load(ids) {
+    const want = [...ids].filter(id => !cache.has(id)); if (!want.length) return;
+    await Promise.all(want.map(async id => { try { const x = await run('readonly', s => s.get(id)); cache.set(id, x && GOOD.test(x.img) ? x.img : null); } catch (e) { cache.set(id, null); } }));
+  }
+  /* true when the picture is safely stored */
+  async function put(id, img) {
+    if (!GOOD.test(img)) return false;
+    try { await run('readwrite', s => s.put({ id, img, t: Date.now() })); cache.set(id, img); return true; } catch (e) { return false; }
+  }
+  /* Drops pictures that have not been on the board for a while. */
+  async function tidy() {
+    if (P.store.problem) return;
+    const keep = used(), old = Date.now() - KEEP, all = await run('readonly', s => s.getAll());
+    for (const x of all) {
+      if (keep.has(x.id)) { if (x.off) { delete x.off; await run('readwrite', s => s.put(x)); } }
+      else if (!x.off) { x.off = Date.now(); await run('readwrite', s => s.put(x)); }
+      else if (x.off < old) { await run('readwrite', s => s.delete(x.id)); cache.delete(x.id); }
+    }
+  }
+  /* Scales a picture down. Cut-outs keep their see-through background. */
+  async function shrink(file, max = 1100) {
+    const url = URL.createObjectURL(file);
+    try {
+      const i = new Image(); i.src = url; await i.decode();
+      const w0 = i.naturalWidth || 600, h0 = i.naturalHeight || 600, draw = m => { const k = Math.min(1, m / Math.max(w0, h0)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c; };
+      let c = draw(max), clear = false;
+      if (!/jpe?g/.test(file.type)) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let p = 3; p < d.length; p += 40) if (d[p] < 250) { clear = true; break; } }
+      if (!clear) return { img: c.toDataURL('image/jpeg', .82), ar: c.height / c.width };
+      let img = c.toDataURL('image/webp', .85); if (!img.startsWith('data:image/webp')) { c = draw(700); img = c.toDataURL('image/png'); }
+      return { img, ar: c.height / c.width };
+    } finally { URL.revokeObjectURL(url); }
+  }
+  return {
+    load, put, shrink, tidy,
+    get: id => cache.get(id), has: id => cache.has(id),
+    start: () => load(used()).then(tidy).catch(() => {}),
+    /* for a backup: every picture on the board */
+    async dump() { const ids = used(); await load(ids); return Object.fromEntries([...ids].filter(id => cache.get(id)).map(id => [id, cache.get(id)])); },
+    ready: () => [...used()].every(id => cache.has(id)),
+    /* from a backup: returns how many could not be stored */
+    async restore(pics) { let bad = 0; for (const [id, img] of Object.entries(pics && typeof pics === 'object' ? pics : {})) if (!await put(id, img)) bad++; return bad; },
+    async clear() { cache.clear(); try { await run('readwrite', s => s.clear()); } catch (e) {} },
+  };
+})();
+</script>
+<script>
 /* Keeping the data safe: protected storage, backups, the weekly backup card on Home.
    Settings used: backupOn (day of the last backup), backupFrom (first day with own entries), backupLater (hide the card until), backupAsk (card on or off). */
 P.keep = (() => {
@@ -3690,7 +3836,7 @@ P.keep = (() => {
 
   /* Entries the person made themselves, examples left out. */
   const own = () => [...new Set(['events', 'tasks', 'goals', 'habits', 'notes', 'ideas', 'vision', 'reminders', ...P.LIFE_LISTS])].some(k => (P.s[k] || []).some(x => !x.demo))
-    || ['journal', 'days', 'plans', 'body', 'meals'].some(k => Object.values(P.s[k] || {}).some(x => !x.demo)) || P.s.cycle.starts.length > 0;
+    || ['journal', 'days', 'plans', 'body', 'meals'].some(k => Object.values(P.s[k] || {}).some(x => !x.demo)) || P.s.cycle.starts.length > 0 || P.s.vboard.items.length > 0;
   const last = () => st().backupOn && st().backupOn <= d.today() ? st().backupOn : '';
   function due() {
     if (!st().backupAsk || !own()) return false;
@@ -3719,7 +3865,8 @@ P.keep = (() => {
   /* iPhone: the share sheet, where the file can go to Files or a cloud drive. Elsewhere: a download. */
   async function backup() {
     S.flush();
-    const text = JSON.stringify({ app: 'planner2027', exported: d.now().toISOString(), data: P.s }, null, 1), name = `planner-2027-backup-${d.today()}.json`;
+    const photos = await P.photos.dump();   // already in memory, so the share sheet still counts as the person's tap
+    const text = JSON.stringify({ app: 'planner2027', exported: d.now().toISOString(), data: P.s, photos }, null, 1), name = `planner-2027-backup-${d.today()}.json`;
     const done = msg => { S.set(s => { s.settings.backupOn = d.today(); s.settings.backupLater = ''; }); P.ui.toast(msg); };
     if (ios) {
       try {
@@ -4437,7 +4584,7 @@ P.views.goals = (() => {
       <form class="add-line" data-form="step" data-id="${esc(g.id)}"><input dir="auto" maxlength="200" placeholder="Add a milestone" aria-label="Add a milestone to ${esc(g.title)}" data-key="step-${esc(g.id)}"><button class="ib" aria-label="Add milestone">${P.icon('plus')}</button></form>
       <div class="goal-f">${g.achievedOn ? (m.calc(g) < 100 ? P.btn('goal.win', 'Reopen', { data: { id: g.id } }) : '') : P.btn('goal.win', 'Mark achieved', { icon: 'star', data: { id: g.id } })}</div></section>`;
   }
-  const board = () => `<section class="card"><div class="card-h"><h2>Vision <em>board</em></h2><span class="grow"></span>${P.btn('vision.word', 'Words', { icon: 'plus' })}<label class="btn">${P.icon('image')}<span>Pictures</span><input class="sr" type="file" accept="image/*" multiple data-change="vision.img" aria-label="Add pictures to the vision board"></label></div>
+  const board = () => `<section class="card"><div class="card-h"><h2>Vision <em>board</em></h2><span class="grow"></span><a class="btn" href="#/board"><span>Open the big board</span></a>${P.btn('vision.word', 'Words', { icon: 'plus' })}<label class="btn">${P.icon('image')}<span>Pictures</span><input class="sr" type="file" accept="image/*" multiple data-change="vision.img" aria-label="Add pictures to the vision board"></label></div>
     ${P.s.vision.length ? `<div class="vision">${P.s.vision.map(v => `<button type="button" class="vis c-${v.color} ${v.img ? 'pic' : ''}" data-act="vision.edit" data-id="${esc(v.id)}">${v.img ? `<img src="${v.img}" alt="${esc(v.text) || 'Vision board picture'}">` : ''}${v.text ? `<span dir="auto">${esc(v.text)}</span>` : ''}</button>`).join('')}</div>` : P.empty('Picture the year', 'Add photos and words for how you want 2027 to feel. Pictures stay in this browser.')}</section>`;
   const wins = () => {
     const l = [...P.s.goals.filter(g => g.achievedOn).map(g => ({ on: g.achievedOn, t: g.title, big: 1 })), ...P.s.goals.flatMap(g => g.steps.filter(x => x.done && x.doneOn).map(x => ({ on: x.doneOn, t: x.text, g: g.title })))].sort((a, b) => b.on.localeCompare(a.on)).slice(0, 12);
@@ -4788,6 +4935,203 @@ P.views.year = (() => {
 })();
 </script>
 <script>
+/* Vision board: a free page for pictures and words. Everything can be moved, sized, turned and layered.
+   Positions and sizes are percentages of the board's width, so the board looks the same on every screen. */
+P.views.board = (() => {
+  const esc = P.esc, S = P.store, A = P.actions, I = P.inputs;
+  const H = { wide: 64, tall: 135, long: 220 };   // height for a width of 100
+  const BG = [['cork', 'Cork'], ['paper', 'Paper'], ['blush', 'Blush'], ['night', 'Night'], ['theme', 'Theme']];
+  const FRAMES = ['plain', 'polaroid', 'tape', 'circle'], FONTS = ['serif', 'hand', 'bold'], PAPERS = ['none', 'note', 'strip'], COLORS = ['light', 'dark', ...S.COLORS];
+  const NAMES = { light: 'White', dark: 'Dark', rose: 'Rose', sky: 'Sky', lilac: 'Lilac', amber: 'Amber', mint: 'Mint', coral: 'Coral' };
+  let sel = null, editing = null;
+  const V = () => P.s.vboard, item = id => V().items.find(i => i.id === id), root = () => document.querySelector('.vb-board');
+  const shape = () => V().shape || (innerWidth < 768 ? 'tall' : 'wide'), high = () => H[shape()];
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n)), r1 = n => Math.round(n * 100) / 100;
+  const node = id => root() && root().querySelector(`[data-vb="${CSS.escape(id)}"]`);
+
+  /* ---------- drawing ---------- */
+  const style = i => `left:${i.x}cqw;top:${i.y}cqw;rotate:${i.r}deg;${i.kind === 'photo' ? `--w:${i.w};width:${i.w}cqw` : `max-width:${i.w}cqw;font-size:${i.size}cqw`}`;
+  const cls = i => `vb-i vb-${i.kind} ${i.kind === 'photo' ? 'f-' + i.frame : `t-${i.font} p-${i.paper} k-${i.color}`}${sel === i.id ? ' on' : ''}${editing === i.id ? ' ed' : ''}`;
+  const words = i => `<div class="vb-w" dir="auto" data-raw data-ph="${esc(P.t(i.kind === 'photo' ? 'Write here…' : 'Your words…'))}">${esc(i.text)}</div>`;
+  function inner(i) {
+    if (i.kind === 'text') return words(i);
+    const img = P.photos.get(i.pic);
+    return `<div class="vb-p" style="aspect-ratio:${i.frame === 'circle' ? 1 : 1 / i.ar}">${img ? `<img src="${img}" alt="${esc(i.text) || 'Vision board picture'}" draggable="false">` : P.photos.has(i.pic) ? '<small>This picture is not on this device.</small>' : ''}</div>${i.frame === 'polaroid' ? words(i) : ''}`;
+  }
+  const html = i => `<div class="${cls(i)}" data-vb="${esc(i.id)}" tabindex="0" role="group" aria-label="${i.kind === 'photo' ? 'Picture' : 'Words'}" style="${style(i)}">${inner(i)}<span class="vb-h" aria-hidden="true"></span></div>`;
+  function bar() {
+    const i = sel && item(sel), b = (act, icon, label, data) => P.iconBtn('vb.' + act, icon, label, data);
+    if (!i) return `<small class="sub">${V().items.length ? 'Tap a picture or words, then drag to move. The dot in the corner sizes and turns.' : 'Pictures you saved from Pinterest or anywhere else can go here.'}</small>`;
+    const tools = i.kind === 'photo' ? b('frame', 'frame', 'Change the frame') + b('write', 'edit', 'Write under the picture')
+      : b('write', 'edit', 'Edit the words') + b('font', 'font', 'Change the lettering') + b('paper', 'notes', 'Paper behind the words') + `<span class="vb-dots" role="group" aria-label="Colour">${COLORS.map(c => `<button type="button" class="k-${c}" data-act="vb.color" data-id="${c}" aria-label="${NAMES[c]}" aria-pressed="${i.color === c}"></button>`).join('')}</span>`;
+    return `${tools}<i class="vb-s"></i>${b('size', 'minus', 'Smaller', { n: -1 })}${b('size', 'plus', 'Bigger', { n: 1 })}${b('turn', 'turnl', 'Turn left', { n: -1 })}${b('turn', 'turnr', 'Turn right', { n: 1 })}<i class="vb-s"></i>${b('front', 'front', 'Bring to front')}${b('back', 'back', 'Send to back')}${b('copy', 'copy', 'Make a copy')}${b('del', 'trash', 'Remove from the board')}`;
+  }
+  /* Updates what changed instead of redrawing every picture. */
+  function sync(redraw) {
+    const r = root(); if (!r) return;
+    const have = new Map([...r.querySelectorAll('[data-vb]')].map(n => [n.dataset.vb, n])); let prev = null;
+    V().items.forEach(i => {
+      let n = have.get(i.id); have.delete(i.id);
+      if (!n || redraw === i.id) { const t = document.createElement('template'); t.innerHTML = html(i); const m = t.content.firstChild; if (n) n.replaceWith(m); else r.append(m); n = m; }
+      else { n.className = cls(i); n.style.cssText = style(i); }
+      const want = prev ? prev.nextElementSibling : r.firstElementChild; if (want !== n) r.insertBefore(n, want);
+      prev = n;
+    });
+    have.forEach(n => n.remove());
+    r.classList.toggle('none', !V().items.length);
+    const b = document.querySelector('.vb-bar'), f = document.activeElement, key = b.contains(f) && f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.n ? `[data-n="${f.dataset.n}"]` : ''}${f.dataset.id ? `[data-id="${f.dataset.id}"]` : ''}` : '';
+    const at = b.scrollLeft; b.innerHTML = bar(); b.classList.toggle('has', !!sel); b.scrollLeft = at; if (key) b.querySelector(key)?.focus({ preventScroll: true });
+    document.querySelector('.vb-arr').disabled = !V().items.some(i => i.kind === 'photo');
+  }
+  const change = (fn, redraw) => { S.type(s => fn(s.vboard)); sync(redraw); };
+  const pick = id => { if (sel === id) return; stop(); sel = id; sync(); };
+
+  /* ---------- writing ---------- */
+  function write(id) {
+    const i = item(id); if (!i) return;
+    if (editing && editing !== id) stop();
+    sel = id; editing = id;
+    if (i.kind === 'photo' && i.frame !== 'polaroid') change(() => { i.frame = 'polaroid'; }, id); else sync();
+    const w = node(id).querySelector('.vb-w'); w.contentEditable = 'true'; w.spellcheck = false; w.focus();
+    const g = getSelection(); g.selectAllChildren(w); g.collapseToEnd();
+  }
+  function stop() {
+    if (!editing) return;
+    const i = item(editing), w = node(editing)?.querySelector('.vb-w'), id = editing; editing = null;
+    if (w) w.contentEditable = 'false';
+    if (!i) return;
+    if (i.kind === 'text' && !i.text.trim()) { if (sel === id) sel = null; change(b => { b.items = b.items.filter(x => x.id !== id); }); } else change(() => { i.text = i.text.trim(); }, id);
+  }
+  document.addEventListener('input', e => { const w = e.target.closest && e.target.closest('.vb-w'); if (w && editing) S.type(() => { const i = item(editing); if (i) i.text = w.innerText.replace(/\n$/, '').slice(0, 1000); }); });
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.vb-w') && editing) setTimeout(() => { if (!document.activeElement.closest('.vb-w')) stop(); }, 0); });
+  document.addEventListener('paste', e => {
+    const w = e.target.closest && e.target.closest('.vb-w');
+    if (w) { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain').slice(0, 1000)); return; }
+    if (P.route !== 'board' || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const f = [...e.clipboardData.files].filter(x => x.type.startsWith('image/')); if (f.length) { e.preventDefault(); add(f); }
+  });
+
+  /* ---------- adding ---------- */
+  const fixShape = b => { if (!b.shape) b.shape = shape(); };   // the board keeps the shape it was started with
+  function spot(n, w) { const c = 3, y = 5 + Math.floor(n / c) * 30 + (n % 2) * 4; return { x: r1(clamp(5 + (n % c) * 31, 0, 100 - w)), y: r1(y % Math.max(20, high() - 35)), r: [-3, 2, -1.5, 3, 1.5, -2][n % 6] }; }
+  async function add(files, at) {
+    let done = 0;
+    for (const f of files) {
+      let p; try { p = await P.photos.shrink(f); } catch (e) { P.ui.toast(`${f.name} could not be opened as a picture.`); continue; }
+      const pic = S.uid();
+      if (!await P.photos.put(pic, p.img)) { P.ui.toast('This picture could not be saved: the browser has no room for it or does not allow it.', { sticky: true }); break; }
+      const id = S.uid(), w = 28; sel = id; done++;
+      change(b => { fixShape(b); const o = spot(b.items.length, w); if (at) { o.x = clamp(at.x - w / 2, 0, 100 - w); o.y = clamp(at.y - w * p.ar / 2, 0, high() - 10); at = { x: at.x + 5, y: at.y + 5 }; } b.items.push({ id, kind: 'photo', pic, text: '', ar: r1(clamp(p.ar, .1, 10)), w, size: 5, frame: 'plain', font: 'serif', paper: 'none', color: 'light', ...o }); });
+    }
+    S.flush(); if (P.route !== 'board') return;
+    if (done > 1) P.ui.toast(`${P.plural(done, 'picture')} added`, { action: 'Arrange', run: () => A['vb.arrange']() });
+  }
+  I['vb.files'] = el => { const f = [...el.files]; el.value = ''; add(f); };
+  A['vb.words'] = () => {
+    const id = S.uid(), dark = ['paper', 'blush'].includes(V().bg), n = V().items.length; editing = null;
+    change(b => { fixShape(b); b.items.push({ id, kind: 'text', pic: '', text: '', ar: 1, x: 26, y: r1(10 + n * 9 % (high() - 25)), w: 50, r: 0, size: shape() === 'wide' ? 4.5 : 7, frame: 'plain', font: 'serif', paper: 'none', color: dark ? 'dark' : 'light' }); });
+    write(id);
+  };
+  /* pictures from the small board in Goals */
+  A['vb.goals'] = async () => {
+    const l = P.s.vision.filter(v => v.img);
+    for (const v of l) { const i = new Image(); i.src = v.img; try { await i.decode(); } catch (e) { continue; } const pic = S.uid(); if (await P.photos.put(pic, v.img)) change(b => { fixShape(b); b.items.push({ id: S.uid(), kind: 'photo', pic, text: v.text, ar: r1(clamp(i.naturalHeight / i.naturalWidth, .1, 10)), w: 28, size: 5, frame: v.text ? 'polaroid' : 'plain', font: 'serif', paper: 'none', color: 'light', ...spot(b.items.length, 28) }); }); }
+    S.flush();
+  };
+
+  /* ---------- toolbar ---------- */
+  const next = (l, x) => l[(l.indexOf(x) + 1) % l.length], cur = fn => { const i = item(sel); if (i) change(b => fn(i, b), undefined); };
+  A['vb.frame'] = () => { const i = item(sel); if (i) { stop(); change(() => { i.frame = next(FRAMES, i.frame); }, i.id); } };
+  A['vb.font'] = () => cur(i => { i.font = next(FONTS, i.font); }); A['vb.paper'] = () => cur(i => { i.paper = next(PAPERS, i.paper); if (i.paper !== 'none' && i.color === 'light') i.color = 'dark'; });
+  A['vb.color'] = el => cur(i => { i.color = el.dataset.id; }); A['vb.write'] = () => write(sel);
+  A['vb.turn'] = el => cur(i => { i.r = turn(i.r + el.dataset.n * 5); }); A['vb.size'] = el => scale(sel, el.dataset.n > 0 ? 1.12 : 1 / 1.12);
+  A['vb.front'] = () => cur((i, b) => { b.items = [...b.items.filter(x => x !== i), i]; }); A['vb.back'] = () => cur((i, b) => { b.items = [i, ...b.items.filter(x => x !== i)]; });
+  A['vb.copy'] = () => { stop(); const i = item(sel); if (!i) return; const id = S.uid(); sel = id; change(b => { b.items.push({ ...i, id, x: r1(clamp(i.x + 5, 0, 90)), y: r1(clamp(i.y + 5, 0, high() - 8)) }); }); };
+  A['vb.del'] = () => { const id = sel; stop(); const n = V().items.findIndex(x => x.id === id); if (n < 0) return; const gone = V().items[n]; sel = null; change(b => { b.items.splice(n, 1); }); P.ui.toast('Removed from the board', { action: 'Undo', run: () => { change(b => { b.items.splice(Math.min(n, b.items.length), 0, gone); }); } }); };
+  A['vb.bg'] = el => { change(b => { b.bg = el.dataset.id; }); P.render(); };
+  A['vb.shape'] = el => { const was = high(); change(b => { b.shape = el.dataset.id; const h = H[b.shape]; if (h < was) b.items.forEach(i => { i.y = r1(Math.min(i.y, h - 12)); }); }); P.render(); };
+  /* Lays the pictures out in columns that fill the board. Words stay where they are, on top. */
+  A['vb.arrange'] = () => {
+    stop(); const pics = V().items.filter(i => i.kind === 'photo'), was = JSON.stringify(V().items); if (!pics.length) return;
+    const gap = 2.2, tallness = i => i.frame === 'circle' ? 1 : i.frame === 'polaroid' ? i.ar * .9 + .28 : i.ar; let best;
+    for (let c = 1; c <= 10; c++) {
+      const w = (100 - gap * (c + 1)) / c, cols = Array(c).fill(gap), at = pics.map(i => { const k = cols.indexOf(Math.min(...cols)), y = cols[k]; cols[k] += w * tallness(i) + gap; return { x: gap + k * (w + gap), y, w }; });
+      const h = Math.max(...cols), k = Math.min(1, high() / h); if (!best || w * k > best.w * best.k) best = { at, h, k, w };   // k: shrunk to fit the height
+    }
+    const k = best.k, top = (high() - best.h * k) / 2, left = 50 * (1 - k);
+    change(b => { pics.forEach((i, n) => { const a = best.at[n]; Object.assign(i, { x: r1(a.x * k + left), y: r1(a.y * k + top), w: r1(a.w * k), r: [-1.2, .8, -.6, 1.2][n % 4] }); }); b.items = [...pics, ...b.items.filter(i => i.kind !== 'photo')]; });
+    P.ui.toast('Pictures arranged', { action: 'Undo', run: () => change(b => { b.items = JSON.parse(was); }) });
+  };
+
+  /* ---------- moving, sizing, turning ---------- */
+  const turn = r => { let x = ((r + 180) % 360 + 360) % 360 - 180; [0, 90, -90, 180, -180].forEach(s => { if (Math.abs(x - s) < 2.5) x = s; }); return r1(x === 180 ? -180 : x); };
+  const box = id => { const n = node(id), k = 100 / root().clientWidth; return { w: n.offsetWidth * k, h: n.offsetHeight * k }; };
+  const sized = (i, o, k) => {   // scales around the middle; o: the item and its box before
+    const lo = i.kind === 'photo' ? 6 / o.w0 : 1.5 / o.size, hi = i.kind === 'photo' ? 130 / o.w0 : Math.min(30 / o.size, 130 / o.w0); k = clamp(k, lo, Math.max(lo, hi));
+    Object.assign(i, { w: r1(o.w0 * k), x: r1(o.x + o.w * (1 - k) / 2), y: r1(o.y + o.h * (1 - k) / 2) }); if (i.kind === 'text') i.size = r1(o.size * k);
+  };
+  const before = i => ({ ...box(i.id), w0: i.w, size: i.size, x: i.x, y: i.y, r: i.r });
+  function scale(id, k) { const i = item(id); if (i) { const o = before(i); change(() => sized(i, o, k)); } }
+  const place = (i, o, x, y) => { i.x = r1(clamp(x, -o.w / 2, 100 - o.w / 2)); i.y = r1(clamp(y, -o.h / 2, high() - o.h / 2)); };
+  document.addEventListener('pointerdown', e => {
+    const n = e.target.closest && e.target.closest('[data-vb]'); if (!n) return;
+    const id = n.dataset.vb, i = item(id); if (!i || editing === id && !e.target.closest('.vb-h')) return;
+    const on = sel === id, u = 100 / root().clientWidth, paint = () => { n.style.cssText = style(i); }, end = () => { S.type(() => {}); sync(); };
+    if (e.target.closest('.vb-h')) {
+      e.preventDefault(); stop(); const now = node(id), o = before(i), b = now.getBoundingClientRect(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, d0 = Math.hypot(e.clientX - cx, e.clientY - cy) || 1, a0 = Math.atan2(e.clientY - cy, e.clientX - cx);
+      P.drag(e, now, { instant: true, move({ x, y }) { sized(i, o, Math.hypot(x - cx, y - cy) / d0); i.r = turn(o.r + (Math.atan2(y - cy, x - cx) - a0) * 180 / Math.PI); now.style.cssText = style(i); }, end });
+      return;
+    }
+    const o = before(i);
+    P.drag(e, n, { instant: on, start() { if (sel !== id) pick(id); }, move({ dx, dy }) { place(i, o, o.x + dx * u, o.y + dy * u); paint(); }, end });
+  });
+  document.addEventListener('click', e => {
+    if (P.route !== 'board' || !e.target.closest) return;
+    const n = e.target.closest('[data-vb]');
+    if (n) { if (editing !== n.dataset.vb) pick(n.dataset.vb); } else if (e.target.closest('.vb-board') && !e.target.closest('button, label')) pick(null);
+  });
+  document.addEventListener('dblclick', e => { const n = P.route === 'board' && e.target.closest('[data-vb]'); if (n && editing !== n.dataset.vb && (item(n.dataset.vb).kind === 'text' || e.target.closest('.vb-w'))) write(n.dataset.vb); });
+  document.addEventListener('focusin', e => { const n = e.target.matches && e.target.matches('[data-vb]:focus-visible') && e.target; if (n) pick(n.dataset.vb); });
+  document.addEventListener('keydown', e => {
+    if (P.route !== 'board' || !sel || document.querySelector('dialog[open]')) return;
+    if (editing) { if (e.key === 'Escape') { const id = editing; stop(); node(id)?.focus({ preventScroll: true }); } return; }
+    if (!e.target.matches('[data-vb], body')) return;
+    const i = item(sel), step = e.shiftKey ? 5 : 1, m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key]; if (!i || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (m) { const o = before(i); change(() => place(i, o, i.x + m[0], i.y + m[1])); }
+    else if (e.key === '+' || e.key === '=') scale(sel, 1.06); else if (e.key === '-') scale(sel, 1 / 1.06);
+    else if (e.key === '[' || e.key === ']') change(() => { i.r = turn(i.r + (e.key === '[' ? -5 : 5)); });
+    else if (e.key === 'Delete' || e.key === 'Backspace') A['vb.del'](); else if (e.key === 'Enter') write(sel); else if (e.key === 'Escape') pick(null); else return;
+    e.preventDefault();
+  });
+  /* files dropped from the computer */
+  const over = e => P.route === 'board' && e.target.closest && e.target.closest('.vb-board');
+  document.addEventListener('dragover', e => { if (over(e)) e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    const r = over(e); if (!r) return; e.preventDefault();
+    const f = [...e.dataTransfer.files].filter(x => x.type.startsWith('image/')), b = r.getBoundingClientRect(), k = 100 / b.width;
+    if (f.length) add(f, { x: (e.clientX - b.x) * k, y: (e.clientY - b.y) * k }); else P.ui.toast('Save the picture to your device first, then add it here.');
+  });
+
+  const pics = (label, c) => `<label class="btn ${c}">${P.icon('image')}<span>${label}</span><input class="sr" type="file" accept="image/*" multiple data-change="vb.files" aria-label="Add pictures to the board"></label>`;
+  return {
+    nav: 'Vision board', title: () => 'Vision <em>board</em>',
+    render() {
+      if (sel && !item(sel)) sel = null; editing = null;
+      const v = V(), old = P.s.vision.filter(x => x.img).length;
+      return `<div class="vb-top">${pics('Add pictures', 'pri')}${P.btn('vb.words', 'Add words', { icon: 'font' })}<button type="button" class="btn vb-arr" data-act="vb.arrange" ${v.items.some(i => i.kind === 'photo') ? '' : 'disabled'}>${P.icon('plan')}<span>Arrange</span></button><span class="grow"></span>${P.seg('vb.shape', [['wide', 'Wide'], ['tall', 'Tall'], ['long', 'Long']], shape(), 'Board shape')}${P.seg('vb.bg', BG, v.bg, 'Background')}</div>
+      <div class="vb-bar ${sel ? 'has' : ''}" role="toolbar" aria-label="Change the selected item">${bar()}</div>
+      <section class="vb-board b-${v.bg} s-${shape()} ${v.items.length ? '' : 'none'}" aria-label="Vision board">${v.items.map(html).join('')}</section>
+      <div class="vb-empty">${P.empty('Picture your year', 'Save the pictures you love from Pinterest to your device, then add them here and move them as you like.', `<div class="stack">${pics('Add pictures', 'pri')}${old ? P.btn('vb.goals', 'Bring my pictures from Goals', { icon: 'goals' }) : ''}</div>`)}</div>
+      <p class="sub vb-foot">Pictures stay in this browser and in the backups you save.</p>`;
+    },
+    after() {
+      if (!document.getElementById('font-hand')) { const f = document.createElement('link'); f.id = 'font-hand'; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500;700&display=swap'; document.head.append(f); }
+      const ids = new Set(V().items.map(i => i.pic).filter(x => x && !P.photos.has(x))); if (ids.size) P.photos.load(ids).then(() => { if (P.route === 'board') { if (editing) return; P.render(); } });
+    },
+  };
+})();
+</script>
+<script>
 /* Bucket list: wishes that turn into memories. */
 P.views.bucket = (() => {
   const d = P.d, esc = P.esc, S = P.store; let kind = 'all';
@@ -5127,7 +5471,7 @@ P.views.settings = (() => {
   const row = (label, ctl, hint = '') => `<div class="set"><div><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div>${ctl}</div>`;
   const inp = (k, type, label, extra = '') => { const v = k === 'waterGoal' ? m.water.show(P.s.settings.waterGoal) : P.s.settings[k]; return `<input type="${type}" value="${esc(v)}" data-change="set" data-k="${k}" data-key="s-${k}" aria-label="${label}" ${extra}>`; };
   const sw = (k, label) => `<label class="switch"><input type="checkbox" ${P.s.settings[k] ? 'checked' : ''} data-change="set" data-k="${k}" data-key="s-${k}" aria-label="${label}"><i></i></label>`;
-  const count = s => [[s.events.length, 'event'], [s.tasks.length, 'to-do'], [Object.keys(s.journal).length, 'journal page'], [s.goals.length, 'goal'], [s.habits.length, 'habit'], [s.notes.length, 'note'], [s.reminders.length, 'reminder'], [P.LIFE_LISTS.reduce((n, k) => n + s[k].length, 0) + ['plans', 'body', 'meals'].reduce((n, k) => n + Object.keys(s[k]).length, 0) + s.cycle.starts.length, 'other entry', 'other entries']].filter(x => x[0]).map(x => P.plural(...x)).join(', ') || 'no entries';
+  const count = s => [[s.events.length, 'event'], [s.tasks.length, 'to-do'], [Object.keys(s.journal).length, 'journal page'], [s.goals.length, 'goal'], [s.habits.length, 'habit'], [s.notes.length, 'note'], [s.reminders.length, 'reminder'], [P.LIFE_LISTS.reduce((n, k) => n + s[k].length, 0) + ['plans', 'body', 'meals'].reduce((n, k) => n + Object.keys(s[k]).length, 0) + s.cycle.starts.length + s.vboard.items.length, 'other entry', 'other entries']].filter(x => x[0]).map(x => P.plural(...x)).join(', ') || 'no entries';
   async function restore(text) {
     let raw; try { raw = JSON.parse(text); } catch (e) { return P.ui.toast('That file is not a planner backup. Nothing was changed.'); }
     const data = raw && raw.app === 'planner2027' ? raw.data : raw;
@@ -5136,6 +5480,7 @@ P.views.settings = (() => {
     next.settings.backupOn = P.d.valid(String(raw.exported).slice(0, 10)) ? raw.exported.slice(0, 10) : next.settings.backupOn;   // the file itself is a backup of this data
     if (await P.ui.confirm({ title: 'Replace your planner with this backup?', body: `The backup holds ${count(next)}. It replaces what is here now: ${count(was)}.`, ok: 'Replace' }) !== 'ok') return;
     if (!S.replace(next)) { S.replace(was); return; }
+    if (await P.photos.restore(raw.photos)) P.ui.toast('Some vision board pictures could not be stored on this device.', { sticky: true });
     P.theme.apply(next.settings.theme); P.render();
     P.ui.toast('Backup restored', { action: 'Undo', run: () => { S.replace(was); P.theme.apply(was.settings.theme); P.render(); } });
   }
@@ -5152,7 +5497,7 @@ P.views.settings = (() => {
     const r = await P.ui.confirm({ title: 'Erase everything?', body: `This deletes ${count(P.s)}, your vision board and your settings from this browser. It cannot be undone.`, ok: 'Erase everything', alt: 'Save a backup first' });
     if (r === 'alt') { P.keep.backup(); return; }
     if (r !== 'ok') return;
-    const { theme, lang } = P.s.settings; S.replace(S.normalize({ settings: { theme, lang, welcomed: true } })); P.render(true); P.ui.toast('Your planner is empty and ready to start again');
+    const { theme, lang } = P.s.settings; S.replace(S.normalize({ settings: { theme, lang, welcomed: true } })); P.photos.clear(); P.render(true); P.ui.toast('Your planner is empty and ready to start again');
   };
   A['data.unexample'] = async () => { if (await P.ui.confirm({ title: 'Remove the examples?', body: 'Example entries are deleted. Anything you added or edited stays.', ok: 'Remove examples' }) === 'ok') { const n = P.examples.clear(); P.ui.toast(`${P.plural(n, 'example')} removed`); } };
   A['notify.ask'] = () => P.reminders.ask();
@@ -5186,7 +5531,7 @@ P.views.settings = (() => {
   /* The menu: [group, sections]. A section is a file in js/views that sets P.views.name. */
   const GROUPS = [
     ['Productivity', ['today', 'bloom', 'plan', 'habits', 'routines', 'projects']],
-    ['Vision', ['year', 'goals', 'bucket']],
+    ['Vision', ['board', 'year', 'goals', 'bucket']],
     ['Self care', ['challenge', 'cycle', 'workout', 'meals']],
     ['Lifestyle', ['money', 'library', 'learning']],
     ['Every day', ['calendar', 'tasks', 'journal', 'notes', 'reminders', 'settings']],
@@ -5270,7 +5615,7 @@ P.views.settings = (() => {
   setInterval(everySecond, 1000);
   if (P.store.problem) P.ui.toast(P.store.problem, { sticky: true });
   if (!P.s.settings.welcomed) welcome();
-  P.reminders.check(); P.keep.protect();
+  P.reminders.check(); P.keep.protect(); P.photos.start();
 })();
 </script>
 </body>
