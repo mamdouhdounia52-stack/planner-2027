@@ -376,6 +376,26 @@ button.pj { cursor: pointer; transition: translate .25s var(--ease); } button.pj
 @media print { .vb-top, .vb-bar, .vb-foot, .vb-h { display: none !important; } }
 </style>
 <style>
+/* My content. Prefix ct-. */
+.v-content { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } .v-content .bar-row { margin: 0; }
+.ct-top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 18px; } .ct-top .card { display: grid; align-content: center; gap: 6px; } .ct-week.card { display: flex; align-items: center; gap: 16px; }
+.ct-pick { display: none; } .ct-top .card { grid-template-columns: minmax(0, 1fr); } .ct-nx { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+.ct-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(206px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; align-items: start; } .ct-col.card { padding: 16px 13px; min-height: 260px; } .ct-col h3 { margin-bottom: 10px; }
+.ct-c { padding: 10px 11px 6px; margin: 8px 0 0; border-radius: 14px; background: color-mix(in srgb, var(--c) 17%, var(--ev-base)); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); touch-action: pan-x pan-y; } .ct-c[data-move] { cursor: grab; } .ct-c.done { opacity: .7; }
+.ct-m { display: grid; gap: 4px; width: 100%; } .ct-m b { font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; } .ct-m small { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.ct-go { display: flex; margin: 2px -7px 0; } .ct-go .ib { width: 32px; height: 32px; } [data-drop].over { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.ct-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; } .ct-days .card { padding: 12px 10px; min-height: 190px; } .ct-days .now { border-color: var(--accent); } .ct-dh { display: flex; align-items: center; gap: 7px; } .ct-dh .ib { width: 30px; height: 30px; margin-inline-end: -4px; } .ct-days .ct-c { padding: 8px 9px; } .ct-days .ct-m { font-size: 13.5px; }
+.ct-wait { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 10px; }
+.ct-page { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; } .ct-title { width: 100%; font: 400 30px/1.25 var(--serif); background: none; border: 0; padding: 4px 0 12px; }
+.ct-l { display: grid; gap: 7px; } .ct-l + .ct-l { margin-top: 18px; } .ct-l textarea { width: 100%; resize: vertical; background: var(--field, var(--soft)); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 11px 14px; line-height: 1.55; font: inherit; } .ct-l textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; } .ct-lh { display: flex; align-items: center; gap: 10px; min-height: 30px; } .ct-lh .btn { min-height: 30px; padding: 3px 12px; font-size: 13px; }
+.sub + .ct-l { margin-top: 14px; } .ct-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; } .ct-s { display: flex; align-items: center; gap: 10px; padding: 5px 0; overflow-wrap: anywhere; } .ct-s .row { flex: 1; min-width: 0; width: auto; margin: 0; }
+.ct-fs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; } .ct-f { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--soft); }
+.ct-bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; height: 170px; margin-bottom: 10px; } .ct-bars > span { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 5px; min-width: 0; min-height: 0; } .ct-bars > span > * { flex: none; } .ct-bars i { width: 100%; max-width: 30px; flex: 0 1 auto; min-height: 3px; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--rose) 42%, var(--track)); } .ct-bars .ok i { background: var(--rose); } .ct-bars small { font-size: 11px; white-space: nowrap; }
+.ct-cmp + .ct-cmp { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; } .ct-r { display: grid; gap: 5px; margin-bottom: 12px; } .ct-home { margin-bottom: 18px; }
+@media (max-width: 1180px) { .ct-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ct-page { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .ct-top { grid-template-columns: minmax(0, 1fr); gap: 12px; } .ct-pick { display: block; } .ct-pick .seg, .ct-st .seg { flex-wrap: wrap; border-radius: 22px; width: 100%; } .ct-pick .seg button, .ct-st .seg button { flex: 1 1 28%; text-align: center; justify-content: center; } .ct-board { display: block; overflow: visible; } .ct-col { display: none; } .ct-col.pick { display: block; min-height: 0; } .ct-go .ib { width: 40px; height: 40px; } .ct-days { grid-template-columns: minmax(0, 1fr); } .ct-days .card { min-height: 0; } .ct-title { font-size: 26px; } }
+</style>
+<style>
 /* Right-to-left languages. Only what differs from the left-to-right layout lives here. */
 [lang="ar"] { --serif: 'Instrument Serif', 'Amiri', 'Traditional Arabic', serif; --sans: 'Figtree', 'Tajawal', 'Segoe UI', Tahoma, sans-serif; }
 [lang="ar"] :is(h1, h2, h3, h4, .big, .eyebrow, .nav-t, .tag, .mh span) { letter-spacing: 0; }
@@ -645,6 +665,147 @@ Vision = الرؤية
 Your year = سنتي
 Goals & vision = الأهداف والرؤية
 Vision board = لوحة الرؤية
+My content = محتواي
+My <em>content</em> = <em>محتواي</em>
+Board = اللوحة
+Posting plan = خطة النشر
+Results = النتائج
+Direction = التوجّه
+New post = منشور جديد
+Posted this week = نُشر هذا الأسبوع
+Goal reached = تحقّق الهدف
+{0} to go = باقي {0}
+Next to post = المنشور القادم
+Nothing has a date yet. = لا يوجد موعد بعد.
+Catch an idea = تسجيل فكرة
+An idea in a few words = فكرة في كلمات قليلة
+Stage = المرحلة
+Writing = الكتابة
+Filming = التصوير
+Editing = المونتاج
+Ready = جاهز
+Posted = منشور
+Anything you might make one day. = كل ما قد يصبح محتوى يومًا ما.
+Ideas you are turning into words. = أفكار تتحوّل إلى نص.
+Written and waiting for the camera. = مكتوب وينتظر الكاميرا.
+Filmed, now being put together. = مصوّر وقيد المونتاج.
+Finished and waiting for its day. = جاهز وينتظر يومه.
+Out in the world. = خرج إلى العالم.
+Short video = فيديو قصير
+Long video = فيديو طويل
+Photo = صورة
+Carousel = كاروسيل
+Story = ستوري
+Live = بث مباشر
+Text post = منشور نصي
+Instagram = إنستغرام
+TikTok = تيك توك
+YouTube = يوتيوب
+Facebook = فيسبوك
+Snapchat = سناب شات
+Pinterest = بنترست
+LinkedIn = لينكد إن
+Blog or website = مدوّنة أو موقع
+{0} views = {0} مشاهدة
+Posted. Add its results here in a few days. = تم النشر. تُضاف النتائج هنا بعد أيام.
+Need an <em>idea?</em> = البحث عن <em>فكرة؟</em>
+Others = غيرها
+What I wish I knew before… = ما تمنّيت معرفته قبل…
+3 mistakes beginners make in… = 3 أخطاء يقع فيها المبتدئون في…
+A day with me while I… = يوم معي وأنا…
+How I started, and what I would change = كيف بدأت، وماذا كنت سأغيّر
+Before and after… = قبل وبعد…
+The tools I use every day = الأدوات التي أستعملها كل يوم
+I tried … for 7 days = جرّبت … لمدة 7 أيام
+A question I get all the time = سؤال يتكرر عليّ دائمًا
+Behind the scenes of… = كواليس…
+Something people believe that is not true = شيء يصدّقه الناس وهو غير صحيح
+My first try compared with today = أول محاولة لي مقارنة باليوم
+One small habit that helped me = عادة صغيرة ساعدتني
+How to … in 3 steps = كيفية … في 3 خطوات
+Things I stopped buying or doing = أشياء توقفت عن شرائها أو فعلها
+Answering your comments = الرد على تعليقاتكم
+{0} this week, goal {1} = {0} هذا الأسبوع، الهدف {1}
+Plan a post for this day = تخطيط منشور لهذا اليوم
+Without a <em>date</em> = بدون <em>موعد</em>
+Drag one onto a day, or open it to choose a date. = السحب إلى يوم معيّن، أو الفتح لاختيار الموعد.
+Every post has a date. = لكل منشور موعده.
+Once two formats or two topics have at least 3 posts with views, they are compared here. Fewer posts would say little. = تظهر المقارنة هنا عندما يكون لنوعين أو لموضوعين 3 منشورات على الأقل مع عدد المشاهدات. أقل من ذلك لا يكفي للحكم.
+{0} views on average, {1} = {0} مشاهدة في المتوسط، {1}
+Your own numbers, and one big hit can lift an average. A hint, not a rule. = هذه أرقام هذا الحساب فقط، ومنشور ناجح واحد قد يرفع المتوسط. إشارة وليست قاعدة.
+Posts each <em>week</em> = المنشورات كل <em>أسبوع</em>
+Posts in each of the last 8 weeks = عدد المنشورات في آخر 8 أسابيع
+Bright bars reached your goal of {0} a week. = الأعمدة الفاتحة بلغت الهدف: {0} في الأسبوع.
+Your <em>followers</em> = <em>المتابعون</em>
+Add a count = إضافة عدد
+Write down your follower count once a week, and the change shows here. = تسجيل عدد المتابعين مرة في الأسبوع يُظهر التغيّر هنا.
+{0} since {1} = {0} منذ {1}
+What works <em>for you</em> = ما الذي <em>ينجح</em>
+Add results = إضافة النتائج
+Posts you publish are listed here, with their results. = تظهر هنا المنشورات بعد نشرها مع نتائجها.
+My <em>direction</em> = <em>التوجّه</em>
+Short answers are enough. They help you choose between ideas. = إجابات قصيرة تكفي، وتساعد على الاختيار بين الأفكار.
+Who do I make this for? = لمن أصنع هذا المحتوى؟
+People who are starting to work from home = أشخاص في بداية العمل من البيت
+Already <em>posted</em> = ما تم <em>نشره</em>
+What do they get from it? = ماذا يستفيدون منه؟
+Simple steps they can try the same day = خطوات بسيطة يمكن تجربتها في نفس اليوم
+How do I want to sound? = ما الأسلوب الذي أريده؟
+Calm, honest, a little funny = هادئ وصادق وفيه شيء من المرح
+My <em>topics</em> = <em>مواضيعي</em>
+Three to five topics you come back to. = من ثلاثة إلى خمسة مواضيع تتكرر دائمًا.
+My <em>pace</em> = <em>الوتيرة</em>
+Posts a week = منشورات في الأسبوع
+Choose a number you can keep in a busy week too. = عدد يمكن الالتزام به حتى في الأسبوع المزدحم.
+All content = كل المحتوى
+Delete post = حذف المنشور
+Post deleted = حُذف المنشور
+First line = الجملة الأولى
+What makes someone stop and watch? = ما الذي يجعل الشخص يتوقف ويشاهد؟
+Script = النص
+Write it the way you would say it. = الكتابة بنفس طريقة الكلام.
+Caption = الوصف
+The text under the post = النص تحت المنشور
+Hashtags = الهاشتاغات
+Copy = نسخ
+Copied = تم النسخ
+There is nothing to copy yet. = لا يوجد ما يُنسخ بعد.
+Select the text and copy it by hand. = يجب تحديد النص ونسخه يدويًا.
+When and <em>where</em> = متى <em>وأين</em>
+Posted {0} = نُشر {0}
+No date yet = بدون موعد بعد
+A reminder rings at this time while the planner is open. = يصل تذكير في هذا الوقت ما دام المخطّط مفتوحًا.
+Open the post = فتح المنشور
+To <em>prepare</em> = <em>التحضير</em>
+A shot, a prop, a place = لقطة، غرض، مكان
+After a few days, write down how it did. = تسجيل النتائج بعد بضعة أيام.
+Views = المشاهدات
+Likes = الإعجابات
+Comments = التعليقات
+Saves = مرات الحفظ
+{0}, about {1} to say = {0}، حوالي {1} عند القراءة
+{0} sec = {0} ثانية
+Title or idea = العنوان أو الفكرة
+How I plan my week = كيف أخطّط لأسبوعي
+Where = أين
+Format = النوع
+Topic = الموضوع
+Posting day = يوم النشر
+Remind me at that time = تذكير في هذا الوقت
+Link to the post (optional) = رابط المنشور (اختياري)
+Edit post = تعديل المنشور
+Post added = أُضيف المنشور
+This is the copy. Change it for another place. = هذه هي النسخة. يمكن تعديلها لمنصّة أخرى.
+How did it do? = كيف كانت النتائج؟
+Posted on = تاريخ النشر
+What did I learn from it? = ماذا تعلّمت منه؟
+Follower count = عدد المتابعين
+Followers = المتابعون
+Edit topic = تعديل الموضوع
+New topic = موضوع جديد
+Planning = التخطيط
+To post <em>today</em> = للنشر <em>اليوم</em>
+Time to post = موعد النشر
 Open the big board = فتح اللوحة الكبيرة
 Add pictures = إضافة صور
 Add pictures to the board = إضافة صور إلى اللوحة
@@ -2267,6 +2428,8 @@ item|عنصر واحد|عنصران|عناصر|عنصرًا
 meal|وجبة واحدة|وجبتان|وجبات|وجبة
 reminder|تذكير واحد|تذكيران|تذكيرات|تذكيرًا
 step|خطوة واحدة|خطوتان|خطوات|خطوة
+post|منشور واحد|منشوران|منشورات|منشورًا
+idea|فكرة واحدة|فكرتان|أفكار|فكرة
 picture|صورة واحدة|صورتان|صور|صورة
 point|نقطة واحدة|نقطتان|نقاط|نقطة
 answer|إجابة واحدة|إجابتين|إجابات|إجابة
@@ -2339,6 +2502,7 @@ P.icon = (() => {
     learning: '<path d="m3 9.500 9-4.500 9 4.500-9 4.500ZM7 11.500V16c3 2.500 7 2.500 10 0v-4.500M21 9.500V15"/>',
     more: '<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    content: '<rect x="3.500" y="6.500" width="12" height="11" rx="3"/><path d="m15.500 10.500 5-2.500v8l-5-2.500M8 10v4l3-2Z"/>',
     board: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M7.5 8h4v5h-4ZM14.500 7.500h2.500M14.500 10.500h2.500M12.500 16.500l2-2.500 2.500 3h-9"/>',
     minus: '<path d="M5 12h14"/>', font: '<path d="m5 19 6-14h2l6 14M7.500 14h9"/>', frame: '<path d="M5 4h14v16H5ZM8 7h8v8H8Z"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     turnl: '<path d="M5 5v5h5M5.500 10A7.500 7.500 0 1 1 4.700 14"/>', turnr: '<path d="M19 5v5h-5M18.500 10A7.500 7.500 0 1 0 19.300 14"/>',
@@ -2397,13 +2561,18 @@ P.art = {
 <script>
 /* Defaults and repair for the life sections: routines, projects, plan, body, your year, bucket list, challenges, cycle, workouts, meals, money, library, learning.
    Called by normalize() in store.js. New field: give it a default here. */
-P.LIFE_LISTS = ['routines', 'projects', 'bucket', 'challenges', 'workouts', 'recipes', 'tx', 'bills', 'pots', 'media', 'courses'];
+P.LIFE_LISTS = ['routines', 'projects', 'bucket', 'challenges', 'workouts', 'recipes', 'tx', 'bills', 'pots', 'media', 'courses', 'content'];
+/* My content: [id, name, hint for an empty column] */
+P.CT_STAGES = [['idea', 'Ideas', 'Anything you might make one day.'], ['script', 'Writing', 'Ideas you are turning into words.'], ['film', 'Filming', 'Written and waiting for the camera.'], ['edit', 'Editing', 'Filmed, now being put together.'], ['ready', 'Ready', 'Finished and waiting for its day.'], ['posted', 'Posted', 'Out in the world.']];
+P.CT_KINDS = [['short', 'Short video'], ['long', 'Long video'], ['photo', 'Photo'], ['slides', 'Carousel'], ['story', 'Story'], ['live', 'Live'], ['text', 'Text post']];
+P.CT_ON = [['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube'], ['fb', 'Facebook'], ['sc', 'Snapchat'], ['pin', 'Pinterest'], ['x', 'X'], ['li', 'LinkedIn'], ['web', 'Blog or website']];
 P.schemaLife = (s, { obj, arr, str, num, one, date, time, flags, byDay, item, COLORS }) => {
   const list = (k, f) => arr(s[k]).map(item).map(x => ({ ...x, ...f(x) }));
   const color = x => one(x.color, COLORS), ticks = x => arr(x).map(item).map(i => ({ ...i, text: str(i.text), done: !!i.done, doneOn: date(i.doneOn) }));
   const days = x => { const l = Array.isArray(x) ? x.filter(n => Number.isInteger(n) && n >= 0 && n < 7) : []; return l.length ? l : [0, 1, 2, 3, 4, 5, 6]; };
   const texts = (x, keys) => Object.fromEntries(keys.map(k => [k, str(x[k])])), today = P.d.today(), c = obj(s.cycle), y = obj(s.year);
   const keyed = (x, re, f) => Object.fromEntries(Object.entries(obj(x)).filter(([k]) => re.test(k)).map(([k, v]) => [k, f(v)]));
+  const places = x => P.CT_ON.map(o => o[0]).filter(o => Array.isArray(x) && x.includes(o));
   const BLOCKED = ['phone', 'start', 'tired', 'forget', 'much', 'interrupt', 'late'];
   return {
     routines: list('routines', x => ({ name: str(x.name, 'Routine'), when: one(x.when, ['morning', 'day', 'evening']), time: time(x.time), color: color(x), days: days(x.days), created: date(x.created, today), steps: arr(x.steps).map(item).map(i => ({ ...i, text: str(i.text), min: num(i.min, 0, 0, 600) })), log: byDay(x.log, v => Object.fromEntries(Object.entries(v).filter(([, on]) => on).map(([k]) => [k, 1]))) })),
@@ -2423,6 +2592,8 @@ P.schemaLife = (s, { obj, arr, str, num, one, date, time, flags, byDay, item, CO
     budgets: Object.fromEntries(Object.entries(obj(s.budgets)).filter(([, v]) => Number.isFinite(v) && v > 0)),
     media: list('media', x => ({ title: str(x.title, 'Untitled'), by: str(x.by), kind: one(x.kind, P.MEDIA.map(b => b[0])), status: one(x.status, ['want', 'now', 'done']), rating: num(x.rating, 0, 0, 5) | 0, at: num(x.at, 0, 0), total: num(x.total, 0, 0), color: color(x), note: str(x.note), doneOn: date(x.doneOn) })),
     courses: list('courses', x => ({ name: str(x.name, 'Subject'), color: color(x), goal: num(x.goal, 60, 1, 6000), link: str(x.link), topics: ticks(x.topics), log: Object.fromEntries(Object.entries(obj(x.log)).filter(([k, v]) => P.d.valid(k) && Number.isFinite(v) && v > 0)) })),
+    content: list('content', x => { const n = v => Number.isFinite(v) && v >= 0 ? v : null, posted = x.stage === 'posted'; return { title: str(x.title, 'Untitled'), stage: one(x.stage, P.CT_STAGES.map(b => b[0])), on: places(x.on), kind: one(x.kind, P.CT_KINDS.map(b => b[0])), topic: str(x.topic), ...texts(x, ['hook', 'script', 'caption', 'tags', 'learned', 'link']), shots: ticks(x.shots), date: date(x.date), time: time(x.time), remind: x.remind !== false, postedOn: posted ? date(x.postedOn, today) : '', views: n(x.views), likes: n(x.likes), comments: n(x.comments), saves: n(x.saves) }; }),
+    creator: (() => { const c = obj(s.creator); return { ...c, ...texts(c, ['who', 'get', 'tone']), goal: num(c.goal, 3, 1, 50) | 0, on: places(c.on), topics: arr(c.topics).map(item).map(t => ({ ...t, name: str(t.name, 'Topic'), color: color(t) })), log: Object.fromEntries(Object.entries(obj(c.log)).map(([k, v]) => [k, Object.fromEntries(Object.entries(obj(v)).filter(([a, b]) => P.d.valid(a) && Number.isFinite(b) && b >= 0))])) }; })(),
     vboard: (() => {   // the vision board; the pictures themselves are in photos.js
       const b = obj(s.vboard);
       return { ...b, bg: one(b.bg, ['cork', 'paper', 'blush', 'night', 'theme']), shape: one(b.shape, ['', 'wide', 'tall', 'long']), items: arr(b.items).map(item).map(i => ({ ...i, kind: one(i.kind, ['photo', 'text']), pic: str(i.pic), text: str(i.text), x: num(i.x, 5, -100, 100), y: num(i.y, 5, -200, 220), w: num(i.w, 28, 2, 130), r: num(i.r, 0, -180, 180), ar: num(i.ar, 1, .1, 10), size: num(i.size, 5, 1, 30), frame: one(i.frame, ['plain', 'polaroid', 'tape', 'circle']), font: one(i.font, ['serif', 'hand', 'bold']), paper: one(i.paper, ['none', 'note', 'strip']), color: one(i.color, ['light', 'dark', ...COLORS]) })) };
@@ -2640,7 +2811,7 @@ P.ui = (() => {
     },
 
     /* fields: {k, label, type, options, when, hint, required, min, max, step, half}
-       types: text textarea date time datetime-local number select seg toggle colors cats days */
+       types: text textarea date time datetime-local number select seg toggle colors cats days multi */
     form({ title, fields, values = {}, ok = 'Save', submit, remove, removeLabel = 'Delete', extra = '' }) {
       const v = { ...values };
       const control = f => {
@@ -2652,13 +2823,14 @@ P.ui = (() => {
           case 'seg': return choice(f.options);
           case 'cats': return choice(P.s.categories.map(c => [c.id, c.name, c.color]));
           case 'colors': return choice(P.store.COLORS.map(c => [c, c, c]), 'dots');
+          case 'multi': return `<div class="seg wrap" role="group" aria-label="${esc(f.label)}">${f.options.map(([o, t]) => `<button type="button" data-f="${f.k}" data-many="${esc(o)}" aria-pressed="${x.includes(o)}">${esc(t)}</button>`).join('')}</div>`;   // any number of choices, kept as a list
           case 'toggle': return `<label class="switch"><input type="checkbox" id="${id}" name="${f.k}" ${x ? 'checked' : ''}><i></i><span>${esc(f.label)}</span></label>`;
           case 'days': return `<div class="seg wrap" role="group" aria-label="${esc(f.label)}">${[1, 2, 3, 4, 5, 6, 0].map(n => `<button type="button" data-day="${n}" data-f="${f.k}" aria-pressed="${x.includes(n)}">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][n]}</button>`).join('')}</div>`;
           default: return `<input id="${id}" name="${f.k}" type="${f.type || 'text'}" value="${esc(x)}" placeholder="${esc(f.ph)}" ${f.type === 'number' ? `min="${f.min ?? ''}" max="${f.max ?? ''}" step="${f.step || 'any'}" inputmode="decimal"` : 'dir="auto" maxlength="300"'} autocomplete="off">`;
         }
       };
       const d = ui.dialog(`<form novalidate><div class="dlg-head"><h2>${title}</h2><button type="button" class="ib" data-close aria-label="Close">${P.icon('x')}</button></div>
-        <div class="fields">${fields.map(f => `<div class="field ${f.half ? 'half' : ''}" data-field="${f.k}">${f.type === 'toggle' ? '' : ['seg', 'cats', 'colors', 'days'].includes(f.type) ? `<span class="lab">${f.label}</span>` : `<label class="lab" for="f-${f.k}">${f.label}</label>`}${control(f)}${f.hint ? `<small>${f.hint}</small>` : ''}</div>`).join('')}</div>
+        <div class="fields">${fields.map(f => `<div class="field ${f.half ? 'half' : ''}" data-field="${f.k}">${f.type === 'toggle' ? '' : ['seg', 'multi', 'cats', 'colors', 'days'].includes(f.type) ? `<span class="lab">${f.label}</span>` : `<label class="lab" for="f-${f.k}">${f.label}</label>`}${control(f)}${f.hint ? `<small>${f.hint}</small>` : ''}</div>`).join('')}</div>
         ${extra}<p class="err" role="alert"></p>
         <div class="dlg-foot">${remove ? `<button type="button" class="btn quiet-danger" data-remove>${P.icon('trash')}<span>${removeLabel}</span></button>` : ''}<span class="grow"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">${ok}</button></div></form>`);
       const read = () => {
@@ -2677,6 +2849,8 @@ P.ui = (() => {
           const n = +b.dataset.day, on = v[b.dataset.f].includes(n);
           v[b.dataset.f] = on ? v[b.dataset.f].filter(x => x !== n) : [...v[b.dataset.f], n];
           b.setAttribute('aria-pressed', !on);
+        } else if (b.dataset.many) {
+          const o = b.dataset.many, l = v[b.dataset.f], on = l.includes(o); v[b.dataset.f] = on ? l.filter(x => x !== o) : [...l, o]; b.setAttribute('aria-pressed', !on);
         } else {
           v[b.dataset.f] = b.dataset.o;
           b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -3671,6 +3845,10 @@ P.reminders = (() => {
       const when = new Date(x.remindAt).getTime();
       if (when <= now && now - when < 7 * 864e5) out.push({ key: `${x.id}@${x.remindAt}`, text: x.title, route: 'tasks', late: now - when > 12e4 });
     }
+    for (const c of P.s.content) if (c.stage !== 'posted' && c.remind && c.date && c.time) {
+      const when = at(c.date, d.mins(c.time));
+      if (when <= now && now - when < 7 * 864e5) out.push({ key: `${c.id}@${c.date}T${c.time}`, text: P.t('Time to post') + ': ' + c.title, route: 'content', late: now - when > 12e4 });
+    }
     for (const e of P.s.events) if (e.remind >= 0) for (const day of [t, d.add(t, 1)]) if (P.m.occurs(e, day)) {
       if (e.endDate && e.repeat === 'none' && day !== e.date) continue;
       const start = at(day, e.allDay ? 540 : d.mins(e.start)), when = start - e.remind * 6e4, stop = e.allDay ? at(day, 1439) : start + 18e5;
@@ -3747,6 +3925,7 @@ P.phonecal = (() => {
     return [
       ...P.s.reminders.filter(r => r.on && (r.repeat !== 'none' || ahead(r.date, r.time))).map(r => ({ id: r.id, title: r.text, date: r.date, start: r.time, end: short(r.time), repeat: r.repeat, before: 0 })),
       ...P.s.tasks.filter(x => !x.done && x.remindAt && ahead(x.remindAt.slice(0, 10), x.remindAt.slice(11))).map(x => ({ id: x.id, title: x.title, date: x.remindAt.slice(0, 10), start: x.remindAt.slice(11), end: short(x.remindAt.slice(11)), repeat: 'none', before: 0, notes: x.notes })),
+      ...P.s.content.filter(c => c.stage !== 'posted' && c.remind && c.date && c.time && ahead(c.date, c.time)).map(c => ({ id: c.id, title: P.t('Time to post') + ': ' + c.title, date: c.date, start: c.time, end: short(c.time), repeat: 'none', before: 0 })),
       ...P.s.events.filter(e => e.remind >= 0 && (e.repeat === 'none' ? (e.endDate || e.date) >= t : !e.until || e.until >= t)).map(e => ({ ...e, before: e.remind })),
     ];
   }
@@ -4289,7 +4468,7 @@ P.views.today = (() => {
       const all = [n && P.plural(n, 'to-do'), e && P.plural(e, 'event'), left > 0 && P.plural(left, 'habit') + ' left'].filter(Boolean).join(', ');
       return `<span class="quote">${P.icon('heart')}${LINES[Math.abs(d.diff('2027-01-01', t)) % LINES.length]}</span><small>${all || 'Nothing planned yet today'}</small>`;
     },
-    render: () => `${P.keep.card()}${hero()}${P.coachCard.html()}<div class="g-care">${water()}${pill()}${rings()}</div><div class="g-21">${week()}${nextUp()}</div><div class="g-3">${tasks()}${habits()}${goals()}</div><div class="g-3">${pantry()}${mood()}${weekYou()}</div>${jump()}`,
+    render: () => `${P.keep.card()}${hero()}${P.contentCard()}${P.coachCard.html()}<div class="g-care">${water()}${pill()}${rings()}</div><div class="g-21">${week()}${nextUp()}</div><div class="g-3">${tasks()}${habits()}${goals()}</div><div class="g-3">${pantry()}${mood()}${weekYou()}</div>${jump()}`,
     after(root, entered) {
       P.coachCard.after(root);
       const w = root.querySelector('.tl-wrap');
@@ -4307,6 +4486,7 @@ P.views.calendar = (() => {
   const cursor = () => cur || (cur = d.today().startsWith(P.YEAR) ? d.today() : `${P.YEAR}-01-01`);
   const shown = day => m.events(day).filter(e => !hidden.has(P.cat(e.cat).id));
   const due = day => P.s.tasks.filter(t => t.due === day && !hidden.has(P.cat(t.cat).id));
+  const posts = day => P.contentOn(day).map(c => `<button type="button" class="mev todo c-rose ${c.stage === 'posted' ? 'done' : ''}" data-act="ct.open" data-id="${esc(c.id)}">${P.icon('content')}<span dir="auto">${esc(c.title)}</span></button>`);   // from My content
   const heading = () => {
     const c = cursor(); if (mode === 'year') return `<em>${c.slice(0, 4)}</em>`;
     if (mode === 'month') return `${d.month(c)} <em>${c.slice(0, 4)}</em>`;
@@ -4319,10 +4499,10 @@ P.views.calendar = (() => {
     const c = cursor(), g = d.monthGrid(c), t = d.today();
     return `<div class="month" role="grid" aria-label="${d.month(c)}"><div class="mh" role="row">${g.slice(0, 7).map(x => `<span role="columnheader" class="eyebrow">${d.wd(x)}</span>`).join('')}</div>
       ${[0, 1, 2, 3, 4, 5].filter(r => r < 4 || g[r * 7].slice(0, 7) === c.slice(0, 7)).map(r => `<div class="mr" role="row">${g.slice(r * 7, r * 7 + 7).map(day => {
-        const ev = shown(day), td = due(day), room = 3, extra = ev.length + td.length - room;
+        const ev = shown(day), td = due(day), pt = posts(day), room = 3, extra = ev.length + td.length + pt.length - room;
         return `<div role="gridcell" class="mc ${day.slice(0, 7) !== c.slice(0, 7) ? 'out' : ''} ${day === t ? 'now' : ''}" data-cell="${day}"><button type="button" class="mn" data-act="cal.day" data-day="${day}" aria-label="Open ${d.long(day)}, ${P.plural(ev.length, 'event')}">${d.num(day)}</button><button type="button" class="ib madd" data-act="event.new" data-date="${day}" aria-label="Add an event on ${d.long(day)}">${P.icon('plus')}</button>
-          <div class="mevs">${ev.slice(0, room).map(e => chip(e, day)).join('')}${td.slice(0, Math.max(0, room - ev.length)).map(x => `<button type="button" class="mev todo c-${P.cat(x.cat).color} ${x.done ? 'done' : ''}" data-act="task.open" data-id="${esc(x.id)}">${P.icon('tasks')}<span dir="auto">${esc(x.title)}</span></button>`).join('')}${extra > 0 ? `<button type="button" class="mmore" data-act="cal.day" data-day="${day}">+${extra} more</button>` : ''}</div>
-          <span class="mdots">${ev.slice(0, 4).map(e => `<i class="dot c-${P.cat(e.cat).color}"></i>`).join('')}</span></div>`;
+          <div class="mevs">${ev.slice(0, room).map(e => chip(e, day)).join('')}${td.slice(0, Math.max(0, room - ev.length)).map(x => `<button type="button" class="mev todo c-${P.cat(x.cat).color} ${x.done ? 'done' : ''}" data-act="task.open" data-id="${esc(x.id)}">${P.icon('tasks')}<span dir="auto">${esc(x.title)}</span></button>`).concat(pt).slice(0, Math.max(0, room - ev.length)).join('')}${extra > 0 ? `<button type="button" class="mmore" data-act="cal.day" data-day="${day}">+${extra} more</button>` : ''}</div>
+          <span class="mdots">${ev.slice(0, 4).map(e => `<i class="dot c-${P.cat(e.cat).color}"></i>`).concat(pt.map(() => '<i class="dot c-rose"></i>')).slice(0, 4).join('')}</span></div>`;
       }).join('')}</div>`).join('')}</div>`;
   }
   /* side by side columns for overlapping events */
@@ -4340,7 +4520,7 @@ P.views.calendar = (() => {
     const t = d.today(), now = d.nowMin(), s = P.s.settings;
     return `<div class="week-wrap" data-scroll="cal-${mode}"><div class="wgrid" style="--n:${days.length}">
       <div class="wg-head"><span></span>${days.map(day => `<button type="button" class="wh ${day === t ? 'now' : ''}" data-act="cal.day" data-day="${day}"><span class="eyebrow">${d.wd(day)}</span><b>${d.num(day)}</b></button>`).join('')}</div>
-      <div class="wg-all"><span class="sub">All day</span>${days.map(day => `<div data-all="${day}">${shown(day).filter(e => e.allDay).map(e => chip(e, day)).join('')}${due(day).map(x => `<button type="button" class="mev todo c-${P.cat(x.cat).color} ${x.done ? 'done' : ''}" data-act="task.open" data-id="${esc(x.id)}">${P.icon('tasks')}<span dir="auto">${esc(x.title)}</span></button>`).join('')}</div>`).join('')}</div>
+      <div class="wg-all"><span class="sub">All day</span>${days.map(day => `<div data-all="${day}">${shown(day).filter(e => e.allDay).map(e => chip(e, day)).join('')}${due(day).map(x => `<button type="button" class="mev todo c-${P.cat(x.cat).color} ${x.done ? 'done' : ''}" data-act="task.open" data-id="${esc(x.id)}">${P.icon('tasks')}<span dir="auto">${esc(x.title)}</span></button>`).join('')}${posts(day).join('')}</div>`).join('')}</div>
       <div class="wg-body" style="height:${HOUR * 24}px"><div class="wg-hours">${Array.from({ length: 23 }, (_, i) => `<span style="top:${(i + 1) * HOUR}px">${d.time((i + 1) * 60)}</span>`).join('')}</div>
         ${days.map(day => {
           const f = s.focusOn ? m.focus(day) : null;
@@ -4880,6 +5060,144 @@ P.views.projects = (() => {
       const p = open && S.find('projects', open); if (p) return board(p); open = null;
       const l = [...P.s.projects].sort((a, b) => STATUS.findIndex(s => s[0] === a.status) - STATUS.findIndex(s => s[0] === b.status) || (a.due || '9').localeCompare(b.due || '9')), n = l.filter(x => x.status === 'active').length;
       return l.length ? `<div class="bar-row"><p class="sub">${P.plural(n, 'active project')}${n > 4 ? '. Pausing one may make room for the rest.' : ''}</p><span class="grow"></span>${P.btn('pj.new', 'New project', { icon: 'plus', cls: 'pri' })}</div><div class="g-goals">${l.map(tile).join('')}</div>` : `<section class="card">${P.empty('Something bigger than a to-do?', 'Give it a page, break it into steps and move them across as you go.', P.btn('pj.new', 'New project', { icon: 'plus', cls: 'pri' }))}</section>`;
+    },
+  };
+})();
+</script>
+<script>
+/* My content: ideas, scripts, a posting plan and results for someone who makes content.
+   P.s.content holds the posts, P.s.creator the direction, topics, weekly goal and follower counts. */
+P.views.content = (() => {
+  const d = P.d, esc = P.esc, S = P.store, A = P.actions, STAGES = P.CT_STAGES, KINDS = P.CT_KINDS, ON = P.CT_ON;
+  let tab = 'board', open = null, col = 'idea', base = null, seed = 0;
+  const C = () => P.s.creator, posts = () => P.s.content, find = id => S.find('content', id), at = id => STAGES.findIndex(s => s[0] === id);
+  const name = (list, id) => (list.find(x => x[0] === id) || [, ''])[1], topic = id => C().topics.find(t => t.id === id), color = c => (topic(c.topic) || { color: 'rose' }).color;
+  const safe = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+  const day = c => c.stage === 'posted' ? c.postedOn : c.date, when = c => c.date ? `${d.rel(c.date)}${c.time ? ', ' + d.time(c.time) : ''}` : '';
+  const late = c => c.stage !== 'posted' && c.date && c.date < d.today();
+  const inWeek = w => posts().filter(c => c.stage === 'posted' && w.includes(c.postedOn)).length;
+  const chips = c => c.on.map(o => `<span class="chip">${name(ON, o)}</span>`).join('');
+  const change = (id, fn) => P.touch('content', id, fn);
+
+  function stage(c, to) {
+    if (!c || c.stage === to) return; const was = { stage: c.stage, postedOn: c.postedOn }, id = c.id;
+    change(id, x => { x.stage = to; x.postedOn = to === 'posted' ? d.today() : ''; });
+    if (to === 'posted') P.ui.toast('Posted. Add its results here in a few days.', { action: 'Undo', run: () => change(id, x => Object.assign(x, was)) });
+  }
+  P.moves.ct = (id, to) => stage(find(id), to);
+  P.moves.cd = (id, to) => { const c = find(id); if (c && c.date !== to) change(id, x => { x.date = to; }); else P.render(); };
+
+  /* ---------- top: this week, what is next, a quick idea ---------- */
+  function top() {
+    const n = inWeek(d.week(d.today())), g = C().goal, next = posts().filter(c => c.stage !== 'posted' && c.date).sort((a, b) => (a.date + (a.time || '99')).localeCompare(b.date + (b.time || '99')))[0];
+    return `<div class="ct-top"><section class="card ct-week">${P.ring('ct-week', n / g * 100, `<b>${n}</b><small>of ${g}</small>`, 'rose')}<div><span class="eyebrow">Posted this week</span><p class="big">${n >= g ? 'Goal reached' : `${g - n} to go`}</p></div></section>
+      <section class="card"><span class="eyebrow">Next to post</span>${next ? `<button type="button" class="row c-${color(next)}" data-act="ct.open" data-id="${esc(next.id)}"><i class="dot"></i><span dir="auto">${esc(next.title)}</span></button><div class="ct-nx"><small class="${late(next) ? 'late' : ''}">${when(next)}</small><small>${name(STAGES, next.stage)}</small></div>` : '<p class="sub">Nothing has a date yet.</p>'}</section>
+      <section class="card"><span class="eyebrow">Catch an idea</span>${P.addLine('ct.idea', 'An idea in a few words')}<small>${P.plural(posts().filter(c => c.stage === 'idea').length, 'idea')} saved</small></section></div>`;
+  }
+
+  /* ---------- board ---------- */
+  const card = c => { const i = at(c.stage); return `<li class="ct-c c-${color(c)} ${late(c) ? 'past' : ''}" data-move="ct:${esc(c.id)}"><button type="button" class="ct-m" data-act="ct.open" data-id="${esc(c.id)}"><b dir="auto">${esc(c.title)}</b><small>${name(KINDS, c.kind)}</small>${c.on.length ? `<small>${c.on.map(o => `<span>${name(ON, o)}</span>`).join('')}</small>` : ''}${c.stage !== 'posted' && c.date ? `<small class="${late(c) ? 'late' : ''}">${when(c)}</small>` : ''}${c.stage === 'posted' ? `<small>${c.views === null ? d.md(c.postedOn) : P.num(c.views) + ' views'}</small>` : ''}</button><span class="ct-go">${i ? P.iconBtn('ct.go', 'left', 'Move back', { id: c.id, n: -1 }) : ''}<span class="grow"></span>${i < STAGES.length - 1 ? P.iconBtn('ct.go', 'right', 'Move on', { id: c.id, n: 1 }) : ''}</span></li>`; };
+  function board() {
+    const by = id => { const l = posts().filter(c => c.stage === id); return id === 'posted' ? l.sort((a, b) => b.postedOn.localeCompare(a.postedOn)).slice(0, 5) : l.sort((a, b) => (a.date || '9').localeCompare(b.date || '9')); };
+    return `<div class="ct-pick">${P.seg('ct.col', STAGES.map(([id, n]) => [id, n]), col, 'Stage')}</div>
+      <div class="ct-board" data-scroll="ct-board">${STAGES.map(([id, n, hint]) => { const l = by(id); return `<section class="card ct-col ${col === id ? 'pick' : ''}" data-drop="ct:${id}"><h3>${n} <small>${posts().filter(c => c.stage === id).length}</small></h3>${l.length ? `<ul class="plain">${l.map(card).join('')}</ul>` : `<p class="sub">${hint}</p>`}${id === 'posted' && posts().filter(c => c.stage === id).length > 5 ? P.btn('ct.tab', 'See all', { data: { id: 'results' } }) : ''}</section>`; }).join('')}</div>${starters()}`;
+  }
+  /* Openers that work for any subject. The dots are for the person to fill in. */
+  const START = ['What I wish I knew before…', '3 mistakes beginners make in…', 'A day with me while I…', 'How I started, and what I would change', 'Before and after…', 'The tools I use every day', 'I tried … for 7 days', 'A question I get all the time', 'Behind the scenes of…', 'Something people believe that is not true', 'My first try compared with today', 'One small habit that helped me', 'How to … in 3 steps', 'Things I stopped buying or doing', 'Answering your comments'];
+  const starters = () => `<section class="card ct-start">${P.head('Need an <em>idea?</em>', P.btn('ct.shuffle', 'Others', { icon: 'repeat' }))}<div class="stack">${[0, 1, 2, 3].map(i => (seed * 4 + i) % START.length).map(i => `<button type="button" class="btn" data-act="ct.start" data-n="${i}">${P.icon('plus')}<span>${START[i]}</span></button>`).join('')}</div></section>`;
+
+  /* ---------- posting plan: one week ---------- */
+  function plan() {
+    const w = d.week(base || d.today()), t = d.today(), wait = posts().filter(c => c.stage !== 'posted' && !c.date).sort((a, b) => at(b.stage) - at(a.stage));
+    const it = c => `<li class="ct-c c-${color(c)} ${c.stage === 'posted' ? 'done' : ''}" ${c.stage === 'posted' ? '' : `data-move="cd:${esc(c.id)}"`}><button type="button" class="ct-m" data-act="ct.open" data-id="${esc(c.id)}"><b dir="auto">${esc(c.title)}</b><small>${[c.stage !== 'posted' && c.time ? d.time(c.time) : '', name(STAGES, c.stage)].filter(Boolean).map(x => `<span>${x}</span>`).join('')}</small></button></li>`;
+    return `<div class="bar-row">${P.stepper('ct.week', `${d.md(w[0])} – <em>${d.md(w[6])}</em>`, w.includes(t))}<span class="grow"></span><small>${P.plural(w.reduce((n, x) => n + posts().filter(c => day(c) === x).length, 0), 'post')} this week, goal ${C().goal}</small></div>
+      <div class="ct-days">${w.map(x => { const l = posts().filter(c => day(c) === x).sort((a, b) => (a.time || '99').localeCompare(b.time || '99')); return `<section class="card ${x === t ? 'now' : ''}" data-drop="cd:${x}"><div class="ct-dh"><span class="eyebrow">${d.wd(x)}</span><b class="big">${d.num(x)}</b><span class="grow"></span>${P.iconBtn('ct.new', 'plus', 'Plan a post for this day', { day: x })}</div><ul class="plain">${l.map(it).join('')}</ul></section>`; }).join('')}</div>
+      <section class="card" data-drop="cd:">${P.head('Without a <em>date</em>')}${wait.length ? `<p class="sub">Drag one onto a day, or open it to choose a date.</p><ul class="plain ct-wait">${wait.slice(0, 24).map(it).join('')}</ul>` : '<p class="sub">Every post has a date.</p>'}</section>`;
+  }
+
+  /* ---------- results ---------- */
+  const avg = l => Math.round(l.reduce((n, c) => n + c.views, 0) / l.length);
+  function compare(done) {
+    const rows = [['kind', KINDS.map(k => [k[0], k[1]])], ['topic', C().topics.map(t => [t.id, t.name, 1])]].map(([k, list]) => list.map(([id, n, own]) => ({ n, own, l: done.filter(c => c[k] === id) })).filter(g => g.l.length >= 3).map(g => ({ ...g, v: avg(g.l) })).sort((a, b) => b.v - a.v)).filter(g => g.length >= 2);
+    if (!rows.length) return '<p class="sub">Once two formats or two topics have at least 3 posts with views, they are compared here. Fewer posts would say little.</p>';
+    return rows.map(g => `<div class="ct-cmp">${g.map(x => `<div class="ct-r"><span ${x.own ? 'dir="auto"' : ''}>${esc(x.n)}</span>${P.bar('ct-' + x.n, g[0].v ? x.v / g[0].v * 100 : 0, 'rose')}<small>${P.num(x.v)} views on average, ${P.plural(x.l.length, 'post')}</small></div>`).join('')}</div>`).join('') + '<small>Your own numbers, and one big hit can lift an average. A hint, not a rule.</small>';
+  }
+  function results() {
+    const t = d.today(), all = posts().filter(c => c.stage === 'posted').sort((a, b) => b.postedOn.localeCompare(a.postedOn)), done = all.filter(c => c.views !== null), g = C().goal;
+    const weeks = Array.from({ length: 8 }, (_, i) => d.week(d.add(t, (i - 7) * 7))), n = weeks.map(inWeek), hi = Math.max(g, ...n);
+    const fol = ON.filter(([id]) => Object.keys(C().log[id] || {}).length).map(([id, nm]) => { const l = C().log[id], k = Object.keys(l).sort(), last = k[k.length - 1], from = k.filter(x => x <= d.add(last, -28)).pop() || k[0], up = l[last] - l[from]; return `<div class="ct-f"><span class="eyebrow">${nm}</span><b class="big">${P.num(l[last])}</b><small>${from === last ? d.md(last) : `${up >= 0 ? '+' : '−'}${P.num(Math.abs(up))} since ${d.md(from)}`}</small></div>`; }).join('');
+    return `<div class="g-2"><section class="card">${P.head('Posts each <em>week</em>')}<div class="ct-bars" role="img" aria-label="Posts in each of the last 8 weeks">${n.map((x, i) => `<span class="${x >= g ? 'ok' : ''}"><b>${x}</b><i style="height:${x / hi * 100}%"></i><small>${d.fmt(weeks[i][0], { month: 'numeric', day: 'numeric' })}</small></span>`).join('')}</div><small>Bright bars reached your goal of ${g} a week.</small></section>
+      <section class="card">${P.head('Your <em>followers</em>', P.btn('ct.follow', 'Add a count', { icon: 'plus' }))}${fol ? `<div class="ct-fs">${fol}</div>` : '<p class="sub">Write down your follower count once a week, and the change shows here.</p>'}</section></div>
+      <section class="card">${P.head('What works <em>for you</em>')}${compare(done)}</section>
+      <section class="card">${P.head('Already <em>posted</em>')}${all.length ? `<ul class="plain">${all.slice(0, 40).map(c => `<li><button type="button" class="row c-${color(c)}" data-act="ct.result" data-id="${esc(c.id)}"><i class="dot"></i><span dir="auto">${esc(c.title)}</span><small>${d.md(c.postedOn)} · ${c.views === null ? 'Add results' : P.num(c.views) + ' views'}</small></button></li>`).join('')}</ul>` : '<p class="sub">Posts you publish are listed here, with their results.</p>'}</section>`;
+  }
+
+  /* ---------- direction ---------- */
+  const area = (k, label, ph) => `<label class="ct-l"><b>${label}</b><textarea rows="2" dir="auto" maxlength="2000" data-input="ct.dir" data-k="${k}" data-key="ct-${k}" placeholder="${ph}">${esc(C()[k])}</textarea></label>`;
+  const direction = () => `<div class="g-2"><section class="card">${P.head('My <em>direction</em>')}<p class="sub">Short answers are enough. They help you choose between ideas.</p>${area('who', 'Who do I make this for?', 'People who are starting to work from home')}${area('get', 'What do they get from it?', 'Simple steps they can try the same day')}${area('tone', 'How do I want to sound?', 'Calm, honest, a little funny')}</section>
+    <div class="col"><section class="card">${P.head('My <em>topics</em>', P.btn('ct.topic', 'Add', { icon: 'plus' }))}<p class="sub">Three to five topics you come back to.</p>${C().topics.length ? `<ul class="plain">${C().topics.map(t => `<li><button type="button" class="row c-${t.color}" data-act="ct.topic" data-id="${esc(t.id)}"><i class="dot"></i><span dir="auto">${esc(t.name)}</span><small>${P.plural(posts().filter(c => c.topic === t.id).length, 'post')}</small></button></li>`).join('')}</ul>` : ''}</section>
+    <section class="card">${P.head('My <em>pace</em>')}<div class="set"><div><b>Posts a week</b><small>Choose a number you can keep in a busy week too.</small></div><input type="number" min="1" max="50" value="${C().goal}" data-change="ct.goal" data-key="ct-goal" aria-label="Posts a week"></div></section></div></div>`;
+
+  /* ---------- one post ---------- */
+  function page(c) {
+    const box = (k, label, rows, ph, max = 20000) => `<div class="ct-l"><div class="ct-lh"><b>${label}</b><span class="grow"></span>${k === 'script' ? `<small id="ct-say">${say(c.script)}</small>` : ''}${k === 'caption' || k === 'tags' ? P.btn('ct.copytext', 'Copy', { icon: 'copy', data: { k } }) : ''}</div><textarea rows="${rows}" dir="auto" maxlength="${max}" data-input="ct.text" data-k="${k}" data-key="ct-${k}" aria-label="${label}" placeholder="${ph}">${esc(c[k])}</textarea></div>`;
+    const done = c.shots.filter(x => x.done).length, link = safe(c.link);
+    return `<div class="bar-row">${P.btn('ct.close', 'All content', { icon: 'left' })}<span class="grow"></span>${P.iconBtn('ct.dup', 'copy', 'Make a copy')}${P.iconBtn('ct.del', 'trash', 'Delete post')}</div>
+      <section class="card c-${color(c)}"><input class="ct-title" dir="auto" maxlength="300" value="${esc(c.title)}" data-input="ct.text" data-k="title" data-key="ct-title" aria-label="Title" placeholder="Title"><div class="ct-st">${P.seg('ct.stage', STAGES.map(s => [s[0], s[1]]), c.stage, 'Stage')}</div></section>
+      <div class="ct-page"><section class="card">${box('hook', 'First line', 2, 'What makes someone stop and watch?', 500)}${box('script', 'Script', 12, 'Write it the way you would say it.')}${box('caption', 'Caption', 4, 'The text under the post')}${box('tags', 'Hashtags', 2, '#…', 1000)}</section>
+      <div class="col"><section class="card">${P.head('When and <em>where</em>', P.btn('ct.edit', 'Edit', { icon: 'edit' }))}<p>${c.stage === 'posted' ? `Posted ${d.rel(c.postedOn)}` : c.date ? `<span class="${late(c) ? 'late' : ''}">${when(c)}</span>` : 'No date yet'}</p><div class="ct-chips">${c.kind ? `<span class="chip">${name(KINDS, c.kind)}</span>` : ''}${chips(c)}${topic(c.topic) ? `<span class="chip c-${color(c)}"><i class="dot"></i> <span dir="auto">${esc(topic(c.topic).name)}</span></span>` : ''}</div>${c.stage !== 'posted' && c.date && c.time ? `<small>${c.remind ? 'A reminder rings at this time while the planner is open.' : 'No reminder'}</small>` : ''}${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open the post</a></p>` : ''}</section>
+      <section class="card">${P.head('To <em>prepare</em>', `<small>${done} of ${c.shots.length}</small>`)}<ul class="plain">${c.shots.map(x => `<li class="ct-s">${P.tick(x.done, x.text, 'ct.shot', { id: x.id })}<span dir="auto" class="${x.done ? 'dim' : ''}">${esc(x.text)}</span><span class="grow"></span>${P.iconBtn('ct.unshot', 'x', 'Remove', { id: x.id })}</li>`).join('')}</ul>${P.addLine('ct.shot', 'A shot, a prop, a place')}</section>
+      ${c.stage === 'posted' ? `<section class="card">${P.head('Results', P.btn('ct.result', c.views === null ? 'Add results' : 'Edit', { data: { id: c.id } }))}${c.views === null ? '<p class="sub">After a few days, write down how it did.</p>' : `<div class="ct-fs">${[['views', 'Views'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves']].filter(([k]) => c[k] !== null).map(([k, n]) => `<div class="ct-f"><span class="eyebrow">${n}</span><b class="big">${P.num(c[k])}</b></div>`).join('')}</div>`}${c.learned ? `<p dir="auto">${esc(c.learned)}</p>` : ''}</section>` : ''}</div></div>`;
+  }
+  const say = s => { const n = s.trim() ? s.trim().split(/\s+/).length : 0, sec = Math.round(n / 130 * 60 / 5) * 5; return n ? `${P.plural(n, 'word')}, about ${sec < 60 ? Math.max(5, sec) + ' sec' : d.dur(sec / 60)} to say` : ''; };
+
+  /* ---------- forms ---------- */
+  const fields = () => [{ k: 'title', label: 'Title or idea', required: true, ph: 'How I plan my week' }, { k: 'on', label: 'Where', type: 'multi', options: ON }, { k: 'kind', label: 'Format', type: 'seg', options: KINDS }, ...(C().topics.length ? [{ k: 'topic', label: 'Topic', type: 'select', options: [['', 'None'], ...C().topics.map(t => [t.id, t.name])] }] : []), { k: 'date', label: 'Posting day', type: 'date', half: true }, { k: 'time', label: 'Time', type: 'time', half: true }, { k: 'remind', label: 'Remind me at that time', type: 'toggle', when: v => v.date && v.time }, { k: 'link', label: 'Link to the post (optional)', type: 'url' }];
+  const form = (c, date = '') => P.ui.form({ title: c ? 'Edit post' : 'New post', values: c || { title: '', on: C().on, kind: 'short', topic: '', date, time: '', remind: true, link: '' }, fields: fields(),
+    submit(v) {
+      if (v.link && !safe(v.link)) return ['A link starts with https://', 'link'];
+      const o = { title: v.title, on: v.on, kind: v.kind, topic: v.topic || '', date: v.date, time: v.time, remind: !!v.remind, link: v.link };
+      if (c) change(c.id, x => Object.assign(x, o)); else { S.set(s => { s.creator.on = v.on; s.content.push(fresh({ ...o, stage: 'idea' })); }); P.ui.toast('Post added'); }
+    } });
+  const fresh = o => ({ id: S.uid(), title: '', stage: 'idea', on: C().on, kind: 'short', topic: '', hook: '', script: '', caption: '', tags: '', learned: '', shots: [], date: '', time: '', remind: true, link: '', postedOn: '', views: null, likes: null, comments: null, saves: null, ...o });
+  const go = id => { open = id; P.render(true); scrollTo(0, 0); };
+
+  A['ct.tab'] = el => { tab = el.dataset.id; P.render(true); }; A['ct.col'] = el => { col = el.dataset.id; P.render(); };
+  A['ct.open'] = el => { if (P.route === 'content') go(el.dataset.id); else { open = el.dataset.id; location.hash = '#/content'; } }; A['ct.close'] = () => go(null);
+  A['ct.new'] = el => form(null, el.dataset.day || ''); A['ct.edit'] = () => form(find(open));
+  A['ct.go'] = el => { const c = find(el.dataset.id); stage(c, STAGES[at(c.stage) + +el.dataset.n][0]); }; A['ct.stage'] = el => stage(find(open), el.dataset.id);
+  A['ct.shuffle'] = () => { seed++; P.render(); };
+  A['ct.start'] = el => { const c = fresh({ title: P.t(START[el.dataset.n]) }); S.set(s => s.content.push(c)); go(c.id); document.querySelector('.ct-title')?.select(); };
+  A['ct.week'] = el => { const n = +el.dataset.n; base = n ? d.add(base || d.today(), n * 7) : null; P.render(); };
+  A['ct.del'] = () => { const id = open; open = null; S.remove('content', id, 'Post'); scrollTo(0, 0); };
+  A['ct.dup'] = () => { const c = find(open), n = fresh({ ...JSON.parse(JSON.stringify(c)), id: S.uid(), stage: c.stage === 'posted' ? 'ready' : c.stage, date: '', time: '', link: '', postedOn: '', views: null, likes: null, comments: null, saves: null, learned: '' }); delete n.demo; S.set(s => s.content.push(n)); go(n.id); P.ui.toast('This is the copy. Change it for another place.'); };
+  A['ct.shot'] = el => change(open, c => { const x = c.shots.find(i => i.id === el.dataset.id); x.done = !x.done; x.doneOn = x.done ? d.today() : ''; });
+  A['ct.unshot'] = el => change(open, c => { c.shots = c.shots.filter(i => i.id !== el.dataset.id); });
+  A['ct.copytext'] = async el => {
+    const t = find(open)[el.dataset.k]; if (!t.trim()) return P.ui.toast('There is nothing to copy yet.');
+    try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.querySelector(`[data-key="ct-${el.dataset.k}"]`); x.select(); if (!document.execCommand('copy')) return P.ui.toast('Select the text and copy it by hand.'); }
+    P.ui.toast('Copied');
+  };
+  const NUM = [['views', 'Views'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves']];
+  A['ct.result'] = el => { const c = find(el.dataset.id); P.ui.form({ title: 'How did it do?', values: { ...c }, fields: [...NUM.map(([k, label]) => ({ k, label, type: 'number', min: 0, half: true })), { k: 'postedOn', label: 'Posted on', type: 'date', required: true }, { k: 'learned', label: 'What did I learn from it?', type: 'textarea', rows: 2 }], submit: v => change(c.id, x => { NUM.forEach(([k]) => { x[k] = v[k]; }); x.postedOn = v.postedOn; x.learned = v.learned.trim(); }) }); };
+  A['ct.follow'] = () => P.ui.form({ title: 'Follower count', values: { on: C().on[0] || 'ig', n: null, date: d.today() }, fields: [{ k: 'on', label: 'Where', type: 'select', options: ON }, { k: 'n', label: 'Followers', type: 'number', min: 0, required: true, half: true }, { k: 'date', label: 'Date', type: 'date', required: true, half: true }], submit: v => S.set(s => { const l = s.creator.log; l[v.on] = { ...l[v.on], [v.date]: Math.round(v.n) }; }) });
+  A['ct.topic'] = el => { const t = topic(el.dataset.id); P.ui.form({ title: t ? 'Edit topic' : 'New topic', values: t || { name: '', color: S.COLORS[C().topics.length % S.COLORS.length] }, fields: [{ k: 'name', label: 'Topic', required: true, ph: 'Planning' }, { k: 'color', label: 'Colour', type: 'colors' }], submit: v => S.set(s => { if (t) Object.assign(s.creator.topics.find(x => x.id === t.id), { name: v.name, color: v.color }); else s.creator.topics.push({ id: S.uid(), name: v.name, color: v.color }); }), remove: t ? () => S.set(s => { s.creator.topics = s.creator.topics.filter(x => x.id !== t.id); s.content.forEach(c => { if (c.topic === t.id) c.topic = ''; }); }) : null }); };
+  P.forms['ct.idea'] = f => { const i = f.querySelector('input'), t = i.value.trim(); if (t) { i.value = ''; S.set(s => s.content.push(fresh({ title: t }))); } };
+  P.forms['ct.shot'] = f => { const t = f.querySelector('input').value.trim(); if (t) change(open, c => c.shots.push({ id: S.uid(), text: t, done: false, doneOn: '' })); };
+  P.inputs['ct.text'] = el => { const id = open; S.type(s => { const c = s.content.find(x => x.id === id); if (!c) return; delete c.demo; c[el.dataset.k] = el.dataset.k === 'title' ? el.value.trim() || c.title : el.value; }); if (el.dataset.k === 'script') document.getElementById('ct-say').textContent = say(el.value); };
+  P.inputs['ct.dir'] = el => S.type(s => { s.creator[el.dataset.k] = el.value; });
+  P.inputs['ct.goal'] = el => { const n = Math.round(+el.value); if (n >= 1 && n <= 50) S.set(s => { s.creator.goal = n; }); else P.render(); };
+
+  /* Home: what should go out today. The calendar uses P.contentOn. */
+  P.contentOn = x => posts().filter(c => day(c) === x);
+  P.contentCard = () => { const l = posts().filter(c => c.stage !== 'posted' && c.date && c.date <= d.today()).sort((a, b) => a.date.localeCompare(b.date)); return l.length ? `<section class="card ct-home">${P.head('To post <em>today</em>')}<ul class="plain">${l.slice(0, 5).map(c => `<li class="ct-s">${P.tick(false, c.title, 'ct.posted', { id: c.id })}<button type="button" class="row c-${color(c)}" data-act="ct.open" data-id="${esc(c.id)}"><i class="dot"></i><span dir="auto">${esc(c.title)}</span><small class="${late(c) ? 'late' : ''}">${when(c)}</small></button></li>`).join('')}</ul></section>` : ''; };
+  A['ct.posted'] = el => stage(find(el.dataset.id), 'posted');
+
+  return {
+    nav: 'My content', title: () => 'My <em>content</em>',
+    render() {
+      const c = open && find(open); if (c) return page(c); open = null;
+      return `<div class="bar-row">${P.seg('ct.tab', [['board', 'Board'], ['plan', 'Posting plan'], ['results', 'Results'], ['me', 'Direction']], tab, 'My content')}<span class="grow"></span>${P.btn('ct.new', 'New post', { icon: 'plus', cls: 'pri' })}</div>${tab === 'board' ? top() + board() : tab === 'plan' ? plan() : tab === 'results' ? results() : direction()}`;
     },
   };
 })();
@@ -5530,7 +5848,7 @@ P.views.settings = (() => {
   const d = P.d, view = document.getElementById('view');
   /* The menu: [group, sections]. A section is a file in js/views that sets P.views.name. */
   const GROUPS = [
-    ['Productivity', ['today', 'bloom', 'plan', 'habits', 'routines', 'projects']],
+    ['Productivity', ['today', 'bloom', 'plan', 'habits', 'routines', 'projects', 'content']],
     ['Vision', ['board', 'year', 'goals', 'bucket']],
     ['Self care', ['challenge', 'cycle', 'workout', 'meals']],
     ['Lifestyle', ['money', 'library', 'learning']],
